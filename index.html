@@ -690,6 +690,193 @@
       letter-spacing: 0.1em;
     }
 
+
+    /* ============================================
+       SECTION 5b — BLOG PREVIEW
+       Fondo: #4a1215 borgoña (alternancia oscura)
+       ============================================ */
+    #blog-preview {
+      background: var(--borgona);
+    }
+
+    .blog-preview-inner {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 48px;
+    }
+
+    .blog-grid-preview {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr;
+      gap: 2px;
+      margin-top: 36px;
+    }
+
+    /* Tarjeta grande (destacada) */
+    .blog-card-featured {
+      background: rgba(255,243,176,0.06);
+      display: flex;
+      flex-direction: column;
+      text-decoration: none;
+      transition: transform 0.3s var(--ease);
+      border: 1px solid rgba(255,243,176,0.08);
+    }
+    .blog-card-featured:hover { transform: translateY(-4px); }
+
+    .blog-card-featured-img {
+      aspect-ratio: 16/9;
+      overflow: hidden;
+      background: rgba(255,243,176,0.05);
+      position: relative;
+    }
+    .blog-card-featured-img img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s var(--ease);
+      filter: brightness(0.9);
+    }
+    .blog-card-featured:hover .blog-card-featured-img img { transform: scale(1.04); }
+
+    .blog-card-featured-body {
+      padding: 28px 24px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+
+    /* Tarjeta pequeña */
+    .blog-card-small {
+      background: rgba(255,243,176,0.04);
+      display: flex;
+      flex-direction: column;
+      text-decoration: none;
+      transition: transform 0.3s var(--ease);
+      border: 1px solid rgba(255,243,176,0.08);
+      padding: 28px 24px;
+      gap: 10px;
+    }
+    .blog-card-small:hover { transform: translateY(-4px); background: rgba(255,243,176,0.07); }
+
+    /* Tarjeta próximamente */
+    .blog-card-coming {
+      background: rgba(255,243,176,0.02);
+      border: 1px dashed rgba(255,243,176,0.1);
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 28px 24px;
+      gap: 10px;
+    }
+
+    .blog-cat {
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--naranja);
+    }
+
+    .blog-title {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--crema);
+      line-height: 1.35;
+    }
+
+    .blog-title-sm {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: rgba(255,243,176,0.7);
+      line-height: 1.35;
+    }
+
+    .blog-excerpt {
+      font-size: 0.82rem;
+      line-height: 1.6;
+      color: rgba(255,243,176,0.5);
+      flex: 1;
+    }
+
+    .blog-meta {
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      letter-spacing: 0.08em;
+      color: rgba(255,243,176,0.3);
+    }
+
+    .blog-read-more {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--naranja);
+      margin-top: 4px;
+    }
+
+    .blog-coming-label {
+      font-family: var(--font-mono);
+      font-size: 0.58rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: rgba(255,243,176,0.2);
+    }
+
+    .blog-ver-todos {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 28px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(255,243,176,0.5);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(255,243,176,0.2);
+      padding-bottom: 2px;
+      transition: color 0.2s, border-color 0.2s;
+    }
+    .blog-ver-todos:hover { color: var(--naranja); border-color: var(--naranja); }
+
+    .blog-section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 36px;
+      flex-wrap: wrap;
+    }
+
+    .blog-cta-row {
+      margin-top: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px solid rgba(255,243,176,0.1);
+      padding-top: 24px;
+    }
+
+    .blog-btn-todos {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--borgona);
+      background: var(--naranja);
+      padding: 12px 24px;
+      border-radius: 2px;
+      text-decoration: none;
+      transition: opacity 0.2s, transform 0.2s;
+    }
+    .blog-btn-todos:hover { opacity: 0.85; transform: translateY(-1px); }
+
     /* ============================================
        SECTION 6 — CTA
        Imagen full-bleed · texto a la derecha
@@ -1081,6 +1268,10 @@
 
       .servicios-grid { grid-template-columns: 1fr; gap: 2px; }
 
+      /* Blog preview en tablet */
+      .blog-grid-preview { grid-template-columns: 1fr 1fr; }
+
+
       .servicio-card { padding: 28px 24px; }
 
       .proceso-steps { grid-template-columns: 1fr 1fr; gap: 28px; }
@@ -1170,6 +1361,8 @@
       .proceso-step-desc  { font-size: 0.82rem; }
 
       /* Portafolio — 1 columna */
+      .blog-grid-preview { grid-template-columns: 1fr; }
+
       .portafolio-grid {
         grid-template-columns: 1fr;
         gap: 2px;
@@ -1256,6 +1449,7 @@
       <li><a href="#servicios" data-menuanchor="servicios">Lo que hacemos</a></li>
       <li><a href="#proceso" data-menuanchor="proceso">Cómo pensamos</a></li>
       <li><a href="#portafolio" data-menuanchor="portafolio">Proyectos</a></li>
+      <li><a href="blog.html">Blog</a></li>
     </ul>
 
     <a href="mailto:hola@kubika.studio" class="nav-cta">Construyamos algo →</a>
@@ -1454,11 +1648,11 @@
     <style>
       .proceso-cube-wrap {
         position: absolute;
-        right: 32px;
+        right: 48px;
         top: 50%;
-        transform: translateY(-50%);
-        width: 320px;
-        height: 320px;
+        transform: translateY(-55%); /* un poco más arriba — alineado con el título */
+        width: 220px;
+        height: 220px;
         opacity: 0.92;
         pointer-events: none;
       }
@@ -1466,8 +1660,11 @@
         width: 100%;
         height: 100%;
       }
-      @media (max-width: 1200px) {
-        .proceso-cube-wrap { width: 240px; height: 240px; right: 16px; }
+      @media (max-width: 1300px) {
+        .proceso-cube-wrap { width: 180px; height: 180px; right: 24px; }
+      }
+      @media (max-width: 1100px) {
+        .proceso-cube-wrap { width: 160px; height: 160px; right: 16px; top: 44%; }
       }
       @media (max-width: 1024px) {
         .proceso-cube-wrap { display: none; }
@@ -1543,6 +1740,58 @@
       </div>
     </div><!-- /PORTAFOLIO -->
 
+
+
+
+    <!-- BLOG PREVIEW — fondo #4a1215 borgoña -->
+    <div class="section" id="blog-preview">
+      <div class="section-body">
+        <div class="blog-preview-inner">
+          <div class="blog-section-head">
+            <div>
+              <div class="section-label-light">05 — Blog</div>
+              <h2 class="section-title-light" style="margin-bottom:0">Nuestro Blog: branding,<br>negocios, ideas y cultura</h2>
+            </div>
+            <a href="blog.html" class="blog-btn-todos">Ver todo el blog →</a>
+          </div>
+
+          <div class="blog-grid-preview">
+
+            <!-- Artículo destacado -->
+            <a href="blog/30-ideas-negocios-rentables-cuba.html" class="blog-card-featured">
+              <div class="blog-card-featured-img">
+                <img src="public/images/blog/01-negocios-cuba.webp" alt="30 ideas de negocios rentables en Cuba"
+                     onerror="this.style.display='none'">
+              </div>
+              <div class="blog-card-featured-body">
+                <div class="blog-cat">Emprendimiento · Cuba</div>
+                <div class="blog-title">30 ideas de negocios rentables en Cuba (y cuáles tienen más futuro)</div>
+                <div class="blog-excerpt">Las mejores ideas para MiPYMEs y emprendedores — con análisis de demanda, inversión y potencial de crecimiento.</div>
+                <div class="blog-meta">Dic 2024 · 8 min de lectura</div>
+                <div class="blog-read-more">Leer artículo →</div>
+              </div>
+            </a>
+
+            <!-- Próximo artículo -->
+            <div class="blog-card-coming">
+              <div class="blog-coming-label">Próximamente</div>
+              <div class="blog-title-sm">Qué es una identidad visual y por qué tu negocio la necesita</div>
+              <div class="blog-meta">Diseño · Marca · Negocios</div>
+            </div>
+
+
+            <!-- Próximo artículo 2 -->
+            <div class="blog-card-coming">
+              <div class="blog-coming-label">Próximamente</div>
+              <div class="blog-title-sm">Cómo hacer un logo profesional (sin saber diseño)</div>
+              <div class="blog-meta">Diseño · Branding</div>
+            </div>
+
+          </div>
+
+        </div>
+      </div>
+    </div><!-- /BLOG PREVIEW -->
 
     <!-- CTA — imagen full-bleed, texto a la derecha -->
     <div class="section" id="cta">
@@ -1632,7 +1881,8 @@
     <div class="snav-dot" data-idx="1" data-label="Servicios"></div>
     <div class="snav-dot" data-idx="2" data-label="Proceso"></div>
     <div class="snav-dot" data-idx="3" data-label="Portafolio"></div>
-    <div class="snav-dot" data-idx="4" data-label="Contacto"></div>
+    <div class="snav-dot" data-idx="4" data-label="Blog"></div>
+    <div class="snav-dot" data-idx="5" data-label="Contacto"></div>
   </nav>
 
   <!-- ============================================
@@ -1641,11 +1891,11 @@
   <script>
     (function() {
       // Secciones "snap" (las que ocupan 100vh)
-      const SECTIONS = ['hero', 'servicios', 'proceso', 'portafolio', 'cta'];
+      const SECTIONS = ['hero', 'servicios', 'proceso', 'portafolio', 'blog-preview', 'cta'];
       // Qué secciones tienen fondo CLARO (necesitan nav oscuro)
       const LIGHT_BG = new Set(['servicios', 'portafolio']);
       // Qué secciones tienen fondo OSCURO (nav crema)
-      const DARK_BG  = new Set(['hero', 'proceso', 'cta', 'footer-section']);
+      const DARK_BG  = new Set(['hero', 'proceso', 'blog-preview', 'cta', 'footer-section']);
 
       const fp      = document.getElementById('fullpage');
       const nav     = document.getElementById('nav');
