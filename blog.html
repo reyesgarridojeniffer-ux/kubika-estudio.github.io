@@ -1,0 +1,1010 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blog · Kúbika Estudio — Branding, negocios, ideas y cultura</title>
+  <meta name="description" content="Artículos sobre branding, diseño, emprendimiento y cultura creativa caribeña. Por Kúbika Estudio, agencia creativa en La Habana.">
+  <meta name="keywords" content="blog diseño Cuba, branding Cuba, emprender Cuba, identidad visual, diseño gráfico Cuba">
+  <link rel="canonical" href="https://reyesgarridojeniffer-ux.github.io/kubika-estudio.github.io/blog.html">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Blog · Kúbika Estudio">
+  <meta property="og:description" content="Branding, negocios, ideas y cultura. Artículos para emprendedores y diseñadores cubanos.">
+  <meta property="og:url" content="https://reyesgarridojeniffer-ux.github.io/kubika-estudio.github.io/blog.html">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ============================================
+       BRAND TOKENS — idénticos al index
+       ============================================ */
+    :root {
+      --borgona:  #4a1215;
+      --rojo:     #cf3838;
+      --naranja:  #e28428;
+      --crema:    #fff3b0;
+      --teal:     #457c87;
+      --sand:     #F5F0E8;
+      --bg:       #faf8f4;
+      --fg:       #1a0d0f;
+      --fg-muted: rgba(26,13,15,0.55);
+      --border:   rgba(74,18,21,0.1);
+      --font-head: 'Space Grotesk', sans-serif;
+      --font-mono: 'Space Mono', monospace;
+      --nav-h:    68px;
+      --ease:     cubic-bezier(0.76, 0, 0.24, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { font-size: 16px; scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-head);
+      background: var(--bg);
+      color: var(--fg);
+      line-height: 1.6;
+    }
+
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+
+    /* ============================================
+       NAV — igual al index pero sobre fondo claro
+       ============================================ */
+    #nav {
+      position: sticky;
+      top: 0; left: 0; right: 0;
+      z-index: 999;
+      height: var(--nav-h);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 48px;
+      background: rgba(245,240,232,0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-logo svg { height: 28px; width: auto; }
+
+    .nav-links {
+      display: flex;
+      gap: 36px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(74,18,21,0.6);
+      transition: color 0.2s;
+    }
+    .nav-links a:hover,
+    .nav-links a.active { color: var(--borgona); }
+
+    .nav-cta {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 10px 22px;
+      border: 1px solid var(--borgona);
+      color: var(--borgona);
+      border-radius: 2px;
+      transition: background 0.2s, color 0.2s;
+    }
+    .nav-cta:hover { background: var(--borgona); color: var(--sand); }
+
+    .nav-hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 8px;
+      background: none;
+      border: none;
+    }
+    .nav-hamburger span {
+      display: block;
+      width: 22px;
+      height: 2px;
+      background: var(--borgona);
+      border-radius: 1px;
+      transition: transform 0.3s, opacity 0.3s;
+    }
+    .nav-hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .nav-hamburger.open span:nth-child(2) { opacity: 0; }
+    .nav-hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* Menú móvil */
+    #mobile-menu {
+      position: fixed;
+      inset: 0;
+      background: var(--borgona);
+      z-index: 990;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 40px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s var(--ease);
+    }
+    #mobile-menu.open { opacity: 1; pointer-events: all; }
+
+    .mobile-menu-link {
+      font-size: clamp(2rem, 10vw, 3.5rem);
+      font-weight: 700;
+      color: var(--crema);
+      letter-spacing: -0.02em;
+    }
+    .mobile-menu-link:hover { color: var(--naranja); }
+
+    .mobile-menu-cta {
+      margin-top: 20px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--naranja);
+      color: var(--borgona);
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 16px 36px;
+      border-radius: 2px;
+    }
+
+    /* ============================================
+       HERO DEL BLOG
+       ============================================ */
+    .blog-hero {
+      background: var(--borgona);
+      padding: 72px 48px 60px;
+    }
+
+    .blog-hero-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: flex-end;
+      gap: 32px;
+    }
+
+    .blog-hero-label {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--naranja);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .blog-hero-label::before {
+      content: '';
+      display: block;
+      width: 24px;
+      height: 1px;
+      background: var(--naranja);
+    }
+
+    .blog-hero-title {
+      font-size: clamp(2.2rem, 4vw, 3.6rem);
+      font-weight: 700;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      color: var(--crema);
+      text-wrap: balance;
+    }
+
+    .blog-hero-sub {
+      font-size: 1rem;
+      line-height: 1.6;
+      color: rgba(255,243,176,0.55);
+      max-width: 420px;
+      margin-top: 16px;
+    }
+
+    /* Contador de artículos */
+    .blog-hero-count {
+      text-align: right;
+      flex-shrink: 0;
+    }
+    .blog-hero-count-num {
+      font-family: var(--font-mono);
+      font-size: 3rem;
+      font-weight: 700;
+      color: rgba(255,243,176,0.12);
+      line-height: 1;
+    }
+    .blog-hero-count-label {
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: rgba(255,243,176,0.25);
+    }
+
+    /* ============================================
+       TICKER — banda naranja como en la home
+       ============================================ */
+    .blog-ticker {
+      background: var(--naranja);
+      height: 44px;
+      overflow: hidden;
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+    }
+
+    .blog-ticker-inner {
+      display: flex;
+      animation: ticker-scroll 25s linear infinite;
+    }
+
+    .blog-ticker-item {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      padding-right: 60px;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--borgona);
+    }
+    .blog-ticker-item::before { content: '◆'; font-size: 0.45rem; }
+
+    @keyframes ticker-scroll {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+
+    /* ============================================
+       FILTROS DE CATEGORÍA
+       ============================================ */
+    .blog-filters {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 36px 48px 0;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 8px 16px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--fg-muted);
+      border-radius: 2px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .filter-btn:hover { border-color: var(--borgona); color: var(--borgona); }
+    .filter-btn.active {
+      background: var(--borgona);
+      border-color: var(--borgona);
+      color: var(--crema);
+    }
+
+    /* ============================================
+       ARTÍCULO DESTACADO (1ro)
+       ============================================ */
+    .blog-featured {
+      max-width: 1200px;
+      margin: 32px auto 0;
+      padding: 0 48px;
+    }
+
+    .featured-card {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      background: var(--borgona);
+      text-decoration: none;
+      transition: transform 0.3s var(--ease);
+      overflow: hidden;
+    }
+    .featured-card:hover { transform: translateY(-3px); }
+
+    .featured-img {
+      aspect-ratio: 4/3;
+      overflow: hidden;
+      background: rgba(255,243,176,0.06);
+      position: relative;
+    }
+    .featured-img img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s var(--ease);
+      filter: brightness(0.85);
+    }
+    .featured-card:hover .featured-img img { transform: scale(1.04); }
+
+    .featured-img-placeholder {
+      width: 100%; height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .featured-img-placeholder span {
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      color: rgba(255,243,176,0.2);
+      letter-spacing: 0.1em;
+    }
+
+    .featured-body {
+      padding: 48px 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    .featured-badge {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--borgona);
+      background: var(--naranja);
+      padding: 4px 10px;
+      border-radius: 1px;
+      align-self: flex-start;
+    }
+
+    .featured-cat {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--naranja);
+    }
+
+    .featured-title {
+      font-size: clamp(1.3rem, 2.2vw, 1.8rem);
+      font-weight: 700;
+      color: var(--crema);
+      line-height: 1.2;
+      text-wrap: balance;
+    }
+
+    .featured-excerpt {
+      font-size: 0.92rem;
+      line-height: 1.65;
+      color: rgba(255,243,176,0.6);
+    }
+
+    .featured-meta {
+      display: flex;
+      gap: 12px;
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      letter-spacing: 0.08em;
+      color: rgba(255,243,176,0.3);
+    }
+
+    .featured-read {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--naranja);
+      margin-top: 4px;
+    }
+
+    /* ============================================
+       GRID DE ARTÍCULOS
+       ============================================ */
+    .blog-grid-section {
+      max-width: 1200px;
+      margin: 2px auto 0;
+      padding: 0 48px;
+    }
+
+    .blog-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+    }
+
+    /* Tarjeta normal */
+    .post-card {
+      background: var(--sand);
+      display: flex;
+      flex-direction: column;
+      text-decoration: none;
+      transition: transform 0.3s var(--ease);
+      overflow: hidden;
+    }
+    .post-card:hover { transform: translateY(-3px); }
+
+    .post-card-img {
+      aspect-ratio: 16/9;
+      overflow: hidden;
+      background: rgba(74,18,21,0.08);
+      position: relative;
+    }
+    .post-card-img img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s var(--ease);
+      filter: grayscale(10%);
+    }
+    .post-card:hover .post-card-img img { transform: scale(1.04); filter: grayscale(0%); }
+
+    .post-card-img-placeholder {
+      width: 100%; height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .post-card-img-placeholder span {
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      color: rgba(74,18,21,0.2);
+      letter-spacing: 0.1em;
+    }
+
+    .post-card-body {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+
+    .post-cat {
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--teal);
+    }
+
+    .post-title {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--borgona);
+      line-height: 1.35;
+    }
+
+    .post-excerpt {
+      font-size: 0.84rem;
+      line-height: 1.6;
+      color: var(--fg-muted);
+      flex: 1;
+    }
+
+    .post-meta {
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      letter-spacing: 0.08em;
+      color: rgba(74,18,21,0.3);
+      display: flex;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .post-read {
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--borgona);
+      opacity: 0.5;
+      margin-top: 2px;
+    }
+    .post-card:hover .post-read { opacity: 1; color: var(--rojo); }
+
+    /* Tarjeta próximamente */
+    .post-card-coming {
+      background: rgba(74,18,21,0.03);
+      border: 1px dashed rgba(74,18,21,0.12);
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 32px 24px;
+      gap: 10px;
+      min-height: 200px;
+    }
+
+    .coming-label {
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(74,18,21,0.25);
+    }
+
+    .coming-title {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: rgba(74,18,21,0.35);
+      line-height: 1.4;
+    }
+
+    .coming-cat {
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      letter-spacing: 0.1em;
+      color: rgba(74,18,21,0.2);
+    }
+
+    /* ============================================
+       CTA SUSCRIPCIÓN / CONTACTO
+       ============================================ */
+    .blog-cta {
+      background: var(--borgona);
+      padding: 64px 48px;
+      margin-top: 64px;
+      text-align: center;
+    }
+
+    .blog-cta-inner {
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .blog-cta-label {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--naranja);
+      margin-bottom: 16px;
+    }
+
+    .blog-cta-title {
+      font-size: clamp(1.6rem, 3vw, 2.4rem);
+      font-weight: 700;
+      color: var(--crema);
+      margin-bottom: 12px;
+      text-wrap: balance;
+      line-height: 1.1;
+    }
+
+    .blog-cta-sub {
+      font-size: 0.95rem;
+      color: rgba(255,243,176,0.55);
+      margin-bottom: 36px;
+      line-height: 1.65;
+    }
+
+    .btn-cta-main {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--naranja);
+      color: var(--borgona);
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 16px 36px;
+      border-radius: 2px;
+      transition: transform 0.2s, opacity 0.2s;
+      text-decoration: none;
+    }
+    .btn-cta-main:hover { opacity: 0.88; transform: translateY(-2px); }
+
+    /* ============================================
+       FOOTER — igual al index
+       ============================================ */
+    #footer-section {
+      background: var(--borgona);
+      padding: 60px 48px;
+    }
+
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr 1fr 1fr;
+      gap: 48px;
+      align-items: start;
+    }
+
+    .footer-brand svg { height: 22px; width: auto; margin-bottom: 20px; }
+
+    .footer-tagline {
+      font-size: 0.88rem;
+      line-height: 1.6;
+      color: rgba(255,243,176,0.55);
+      max-width: 240px;
+    }
+
+    .footer-col-title {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(255,243,176,0.4);
+      margin-bottom: 16px;
+    }
+
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .footer-links a {
+      font-size: 0.88rem;
+      color: rgba(255,243,176,0.65);
+      transition: color 0.2s;
+    }
+    .footer-links a:hover { color: var(--crema); }
+
+    .footer-bottom {
+      grid-column: 1 / -1;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 24px;
+      border-top: 1px solid rgba(255,243,176,0.1);
+    }
+
+    .footer-copy {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.08em;
+      color: rgba(255,243,176,0.3);
+    }
+
+    .footer-social {
+      display: flex;
+      gap: 20px;
+    }
+
+    .footer-social a {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(255,243,176,0.4);
+      transition: color 0.2s;
+    }
+    .footer-social a:hover { color: var(--naranja); }
+
+    /* ============================================
+       RESPONSIVE
+       ============================================ */
+    @media (max-width: 1024px) {
+      .blog-hero { padding: 56px 24px 48px; }
+      .blog-hero-inner { grid-template-columns: 1fr; }
+      .blog-hero-count { display: none; }
+      .blog-filters { padding: 28px 24px 0; }
+      .blog-featured { padding: 0 24px; }
+      .featured-card { grid-template-columns: 1fr; }
+      .featured-img { aspect-ratio: 16/9; }
+      .blog-grid-section { padding: 0 24px; }
+      .blog-grid { grid-template-columns: 1fr 1fr; }
+      .footer-inner { grid-template-columns: 1fr 1fr; }
+      .blog-cta { padding: 48px 24px; }
+      #nav { padding: 0 24px; }
+      .nav-links, .nav-cta { display: none; }
+      .nav-hamburger { display: flex; }
+    }
+
+    @media (max-width: 640px) {
+      .blog-hero { padding: 48px 20px 40px; }
+      .blog-filters { padding: 20px 20px 0; }
+      .blog-featured { padding: 0 20px; margin-top: 20px; }
+      .featured-body { padding: 28px 20px; }
+      .blog-grid-section { padding: 0 20px; }
+      .blog-grid { grid-template-columns: 1fr; }
+      .footer-inner { grid-template-columns: 1fr; gap: 28px; }
+      .footer-bottom { flex-direction: column; gap: 12px; text-align: center; }
+      #nav { padding: 0 20px; }
+      .blog-cta { padding: 40px 20px; margin-top: 40px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav id="nav">
+    <a href="index.html" class="nav-logo">
+      <svg viewBox="0 0 1416.48 269.11" xmlns="http://www.w3.org/2000/svg">
+        <defs><style>.kl1{fill:#e28428}.kl2{fill:#cf3838}.kl3{fill:#fff3b0}.kl4{fill:#4a1215}.kl5{fill:#457c87}</style></defs>
+        <path class="kl4" d="M727.54,170.69c15.45-9.26,25.81-26.17,25.81-45.46,0-29.2-23.75-52.96-52.95-52.96h-167.47v196.83h167.47c29.2,0,52.95-23.76,52.95-52.96,0-19.29-10.36-36.2-25.81-45.45ZM642.57,87.27h57.83c20.93,0,37.95,17.03,37.95,37.96s-17.02,37.96-37.95,37.96h-57.83v-75.92ZM627.57,254.1h-79.64V87.27h79.64v166.83ZM700.4,254.1h-57.83v-75.91h57.83c20.93,0,37.95,17.02,37.95,37.95s-17.02,37.96-37.95,37.96Z"/>
+        <rect class="kl5" x="547.93" y="87.27" width="79.64" height="166.83"/>
+        <path class="kl1" d="M738.35,216.14c0,20.93-17.02,37.96-37.95,37.96h-57.83v-75.91h57.83c20.93,0,37.95,17.02,37.95,37.95Z"/>
+        <path class="kl3" d="M738.35,125.23c0,20.93-17.02,37.96-37.95,37.96h-57.83v-75.92h57.83c20.93,0,37.95,17.03,37.95,37.96Z"/>
+        <path class="kl4" d="M1212.92,72.27l-61.78,165.71-38.66-67.3,56.55-98.41h-122.25l-40.4,70.31v-70.31h-109.64v196.83h109.64v-70.31l40.4,70.32h122.25-.01s82.74-.01,82.74-.01l9.74-26.12h45.34v26.12h109.64V72.27h-203.56ZM991.38,254.1h-79.64V87.27h79.64v166.83ZM1055.46,87.27h87.65l-43.62,75.91h-87.65l43.62-75.91ZM1055.46,254.11l-43.62-75.93h87.65l43.62,75.93h-87.65ZM1251.08,227.98l-5.59,15-4.15,11.12h-80.2l62.19-166.83h80.21l-34.82,93.39-5.59,15-12.05,32.32ZM1306.84,227.98h-39.75l12.05-32.32h27.7v32.32ZM1306.84,180.66h-22.11l22.11-59.3v59.3ZM1401.48,254.1h-79.64V87.27h79.64v166.83Z"/>
+        <rect class="kl3" x="911.74" y="87.27" width="79.64" height="166.83"/>
+        <polygon class="kl1" points="1143.11 87.27 1099.49 163.18 1011.84 163.18 1055.46 87.27 1143.11 87.27"/>
+        <polygon class="kl5" points="1143.11 254.11 1055.46 254.11 1011.84 178.18 1099.49 178.18 1143.11 254.11"/>
+        <polygon class="kl2" points="1303.54 87.27 1268.72 180.66 1263.13 195.66 1251.08 227.98 1245.49 242.98 1241.34 254.1 1161.14 254.1 1223.33 87.27 1303.54 87.27"/>
+        <polygon class="kl1" points="1306.84 195.66 1306.84 227.98 1267.09 227.98 1279.14 195.66 1306.84 195.66"/>
+        <rect class="kl3" x="1321.84" y="87.27" width="79.64" height="166.83"/>
+        <path class="kl4" d="M767,72.27v196.83h109.64V72.27h-109.64ZM861.64,254.1h-79.64V87.27h79.64v166.83Z"/>
+        <rect class="kl2" x="782" y="87.27" width="79.64" height="166.83"/>
+        <path class="kl4" d="M401.02,72.27v134.51h-21.53V72.27h-229.45l-40.4,70.31v-70.31H0v196.83h109.64v-70.31l40.4,70.32h122.25l-56.55-98.43,54.11-94.16v115.81c0,42.33,34.44,76.77,76.77,76.77h164.04V72.27h-109.64ZM94.64,254.1H15V87.27h79.64v166.83ZM246.37,254.11h-87.65l-43.62-75.93h87.65l43.62,75.93ZM202.75,163.18h-87.65l43.62-75.91h87.65l-43.62,75.91ZM401.02,254.1h-54.4c-34.06,0-61.77-27.71-61.77-61.77v-105.06h79.64v134.51h36.53v32.32ZM495.66,254.1h-79.64V87.27h79.64v166.83Z"/>
+        <rect class="kl3" x="15" y="87.27" width="79.64" height="166.83"/>
+        <polygon class="kl5" points="246.37 254.11 158.72 254.11 115.1 178.18 202.75 178.18 246.37 254.11"/>
+        <polygon class="kl2" points="246.37 87.27 202.75 163.18 115.1 163.18 158.72 87.27 246.37 87.27"/>
+        <path class="kl1" d="M401.02,221.78v32.32h-54.4c-34.06,0-61.77-27.71-61.77-61.77v-105.06h79.64v134.51h36.53Z"/>
+        <rect class="kl3" x="416.02" y="87.27" width="79.64" height="166.83"/>
+        <path class="kl4" d="M325.81,18.01v42.66h134.49V0l-134.49,18.01ZM445.3,45.67h-104.49v-14.54l104.49-13.99v28.53Z"/>
+        <polygon class="kl2" points="445.3 17.14 445.3 45.67 340.81 45.67 340.81 31.13 445.3 17.14"/>
+      </svg>
+    </a>
+
+    <ul class="nav-links">
+      <li><a href="index.html#servicios">Lo que hacemos</a></li>
+      <li><a href="index.html#proceso">Cómo pensamos</a></li>
+      <li><a href="index.html#portafolio">Proyectos</a></li>
+      <li><a href="blog.html" class="active">Blog</a></li>
+    </ul>
+
+    <a href="mailto:hola@kubika.studio" class="nav-cta">Construyamos algo →</a>
+
+    <button class="nav-hamburger" id="hamburger" aria-label="Menú">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- Menú móvil -->
+  <div id="mobile-menu">
+    <a href="index.html" class="mobile-menu-link">Inicio</a>
+    <a href="index.html#servicios" class="mobile-menu-link">Lo que hacemos</a>
+    <a href="index.html#portafolio" class="mobile-menu-link">Proyectos</a>
+    <a href="blog.html" class="mobile-menu-link">Blog</a>
+    <a href="mailto:hola@kubika.studio" class="mobile-menu-cta">Construyamos algo →</a>
+  </div>
+
+  <!-- HERO -->
+  <header class="blog-hero">
+    <div class="blog-hero-inner">
+      <div>
+        <div class="blog-hero-label">Blog · Kúbika Estudio</div>
+        <h1 class="blog-hero-title">Branding, negocios,<br>ideas y cultura</h1>
+        <p class="blog-hero-sub">Escribimos sobre emprendimiento, identidad visual, marketing y cultura creativa caribeña. Para los que construyen algo propio.</p>
+      </div>
+      <div class="blog-hero-count">
+        <div class="blog-hero-count-num">05</div>
+        <div class="blog-hero-count-label">Artículos</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- TICKER -->
+  <div class="blog-ticker">
+    <div class="blog-ticker-inner">
+      <div class="blog-ticker-item">Emprendimiento</div>
+      <div class="blog-ticker-item">Branding</div>
+      <div class="blog-ticker-item">Identidad Visual</div>
+      <div class="blog-ticker-item">MiPYME Cuba</div>
+      <div class="blog-ticker-item">Diseño Web</div>
+      <div class="blog-ticker-item">Cultura Creativa</div>
+      <div class="blog-ticker-item">Negocios Cuba</div>
+      <div class="blog-ticker-item">Marketing Digital</div>
+      <div class="blog-ticker-item">Emprendimiento</div>
+      <div class="blog-ticker-item">Branding</div>
+      <div class="blog-ticker-item">Identidad Visual</div>
+      <div class="blog-ticker-item">MiPYME Cuba</div>
+      <div class="blog-ticker-item">Diseño Web</div>
+      <div class="blog-ticker-item">Cultura Creativa</div>
+      <div class="blog-ticker-item">Negocios Cuba</div>
+      <div class="blog-ticker-item">Marketing Digital</div>
+    </div>
+  </div>
+
+  <!-- FILTROS -->
+  <div class="blog-filters">
+    <button class="filter-btn active">Todos</button>
+    <button class="filter-btn">Emprendimiento</button>
+    <button class="filter-btn">Diseño</button>
+    <button class="filter-btn">Branding</button>
+    <button class="filter-btn">Cultura</button>
+  </div>
+
+  <!-- ARTÍCULO DESTACADO -->
+  <section class="blog-featured">
+    <a href="blog/30-ideas-negocios-rentables-cuba.html" class="featured-card">
+      <div class="featured-img">
+        <img src="public/images/blog/01-negocios-cuba.webp"
+             alt="30 ideas de negocios rentables en Cuba"
+             onerror="this.style.display='none'">
+        <div class="featured-img-placeholder">
+          <span>📸 public/images/blog/01-negocios-cuba.webp</span>
+        </div>
+      </div>
+      <div class="featured-body">
+        <span class="featured-badge">Destacado</span>
+        <div class="featured-cat">Emprendimiento · Cuba</div>
+        <div class="featured-title">30 ideas de negocios rentables en Cuba (y cuáles tienen más futuro)</div>
+        <div class="featured-excerpt">Cuba está cambiando. Los negocios privados, las MiPYMEs y el trabajo por cuenta propia son hoy una realidad. Te compartimos las ideas con más potencial y qué necesita cada una para despegar.</div>
+        <div class="featured-meta">
+          <span>Diciembre 2024</span>
+          <span>·</span>
+          <span>8 min de lectura</span>
+        </div>
+        <div class="featured-read">Leer artículo →</div>
+      </div>
+    </a>
+  </section>
+
+  <!-- GRID DE ARTÍCULOS -->
+  <section class="blog-grid-section">
+    <div class="blog-grid">
+
+      <!-- Art 01 repetido como card pequeña -->
+      <a href="blog/30-ideas-negocios-rentables-cuba.html" class="post-card">
+        <div class="post-card-img">
+          <img src="public/images/blog/01-negocios-cuba.webp" alt="Negocios en Cuba"
+               onerror="this.style.display='none'; this.parentElement.classList.add('post-card-img-placeholder')">
+          <div class="post-card-img-placeholder" style="display:none"><span>foto-01</span></div>
+        </div>
+        <div class="post-card-body">
+          <div class="post-cat">Emprendimiento</div>
+          <div class="post-title">30 ideas de negocios rentables en Cuba</div>
+          <div class="post-excerpt">Las mejores ideas para MiPYMEs con análisis de demanda y potencial.</div>
+          <div class="post-meta"><span>Dic 2024</span><span>·</span><span>8 min</span></div>
+          <div class="post-read">Leer →</div>
+        </div>
+      </a>
+
+      <!-- PRÓXIMOS -->
+      <div class="post-card-coming">
+        <div class="coming-label">Próximamente</div>
+        <div class="coming-cat">Diseño · Marca · Negocios</div>
+        <div class="coming-title">Qué es una identidad visual y por qué tu negocio la necesita</div>
+      </div>
+
+      <div class="post-card-coming">
+        <div class="coming-label">Próximamente</div>
+        <div class="coming-cat">Diseño · Branding</div>
+        <div class="coming-title">Cómo hacer un logo profesional (sin saber diseño)</div>
+      </div>
+
+      <div class="post-card-coming">
+        <div class="coming-label">Próximamente</div>
+        <div class="coming-cat">Negocios · Marketing</div>
+        <div class="coming-title">WhatsApp Business para negocios cubanos: guía completa</div>
+      </div>
+
+      <div class="post-card-coming">
+        <div class="coming-label">Próximamente</div>
+        <div class="coming-cat">Estrategia</div>
+        <div class="coming-title">Cómo conseguir tus primeros clientes sin publicidad pagada</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <div class="blog-cta">
+    <div class="blog-cta-inner">
+      <div class="blog-cta-label">¿Listo para arrancar?</div>
+      <div class="blog-cta-title">Tu negocio merece<br>una imagen profesional</div>
+      <div class="blog-cta-sub">Logo, identidad visual, sitio web y redes sociales. Todo lo que necesitas para empezar con el pie derecho en Cuba.</div>
+      <a href="mailto:hola@kubika.studio" class="btn-cta-main">Hablemos →</a>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer id="footer-section">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <svg viewBox="0 0 1416.48 269.11" xmlns="http://www.w3.org/2000/svg">
+          <defs><style>.fl1{fill:#e28428}.fl2{fill:#cf3838}.fl3{fill:#fff3b0}.fl4{fill:#4a1215}.fl5{fill:#457c87}</style></defs>
+          <path class="fl4" d="M727.54,170.69c15.45-9.26,25.81-26.17,25.81-45.46,0-29.2-23.75-52.96-52.95-52.96h-167.47v196.83h167.47c29.2,0,52.95-23.76,52.95-52.96,0-19.29-10.36-36.2-25.81-45.45ZM642.57,87.27h57.83c20.93,0,37.95,17.03,37.95,37.96s-17.02,37.96-37.95,37.96h-57.83v-75.92ZM627.57,254.1h-79.64V87.27h79.64v166.83ZM700.4,254.1h-57.83v-75.91h57.83c20.93,0,37.95,17.02,37.95,37.95s-17.02,37.96-37.95,37.96Z"/>
+          <rect class="fl5" x="547.93" y="87.27" width="79.64" height="166.83"/>
+          <path class="fl1" d="M738.35,216.14c0,20.93-17.02,37.96-37.95,37.96h-57.83v-75.91h57.83c20.93,0,37.95,17.02,37.95,37.95Z"/>
+          <path class="fl3" d="M738.35,125.23c0,20.93-17.02,37.96-37.95,37.96h-57.83v-75.92h57.83c20.93,0,37.95,17.03,37.95,37.96Z"/>
+          <path class="fl4" d="M401.02,72.27v134.51h-21.53V72.27h-229.45l-40.4,70.31v-70.31H0v196.83h109.64v-70.31l40.4,70.32h122.25l-56.55-98.43,54.11-94.16v115.81c0,42.33,34.44,76.77,76.77,76.77h164.04V72.27h-109.64ZM94.64,254.1H15V87.27h79.64v166.83ZM246.37,254.11h-87.65l-43.62-75.93h87.65l43.62,75.93ZM202.75,163.18h-87.65l43.62-75.91h87.65l-43.62,75.91ZM401.02,254.1h-54.4c-34.06,0-61.77-27.71-61.77-61.77v-105.06h79.64v134.51h36.53v32.32ZM495.66,254.1h-79.64V87.27h79.64v166.83Z"/>
+          <rect class="fl3" x="15" y="87.27" width="79.64" height="166.83"/>
+          <polygon class="fl5" points="246.37 254.11 158.72 254.11 115.1 178.18 202.75 178.18 246.37 254.11"/>
+          <polygon class="fl2" points="246.37 87.27 202.75 163.18 115.1 163.18 158.72 87.27 246.37 87.27"/>
+          <path class="fl1" d="M401.02,221.78v32.32h-54.4c-34.06,0-61.77-27.71-61.77-61.77v-105.06h79.64v134.51h36.53Z"/>
+          <rect class="fl3" x="416.02" y="87.27" width="79.64" height="166.83"/>
+        </svg>
+        <p class="footer-tagline">Estudio creativo cubano. Branding y diseño que no tiene que parecerse a Estocolmo.</p>
+      </div>
+
+      <div>
+        <div class="footer-col-title">Servicios</div>
+        <ul class="footer-links">
+          <li><a href="index.html#servicios">Branding & Identidad</a></li>
+          <li><a href="index.html#servicios">Diseño Web</a></li>
+          <li><a href="index.html#servicios">Redes Sociales</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="footer-col-title">Estudio</div>
+        <ul class="footer-links">
+          <li><a href="index.html#proceso">Cómo pensamos</a></li>
+          <li><a href="index.html#portafolio">Proyectos</a></li>
+          <li><a href="blog.html">Blog</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="footer-col-title">Contacto</div>
+        <ul class="footer-links">
+          <li><a href="mailto:hola@kubika.studio">hola@kubika.studio</a></li>
+          <li><a href="https://instagram.com/kubika.estudio" target="_blank">@kubika.estudio</a></li>
+          <li><a href="#">La Habana, Cuba</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-bottom">
+        <span class="footer-copy">© 2024 Kúbika Estudio. Todos los derechos reservados.</span>
+        <div class="footer-social">
+          <a href="https://instagram.com/kubika.estudio" target="_blank">Instagram</a>
+          <a href="mailto:hola@kubika.studio">Email</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Hamburger
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobile-menu');
+
+    hamburger.addEventListener('click', () => {
+      const open = !mobileMenu.classList.contains('open');
+      hamburger.classList.toggle('open', open);
+      mobileMenu.classList.toggle('open', open);
+      document.body.style.overflow = open ? 'hidden' : '';
+    });
+
+    document.querySelectorAll('.mobile-menu-link, .mobile-menu-cta').forEach(link => {
+      link.addEventListener('click', () => {
+        hamburger.classList.remove('open');
+        mobileMenu.classList.remove('open');
+        document.body.style.overflow = '';
+      });
+    });
+
+    window.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        hamburger.classList.remove('open');
+        mobileMenu.classList.remove('open');
+        document.body.style.overflow = '';
+      }
+    });
+
+    // Filtros (visual por ahora)
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      });
+    });
+  </script>
+
+</body>
+</html>
