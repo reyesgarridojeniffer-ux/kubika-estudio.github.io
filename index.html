@@ -1999,8 +1999,8 @@
         });
       });
 
-      // ---- Nav links click ----
-      document.querySelectorAll('.nav-links a').forEach(link => {
+      // ---- Nav links click ---- (solo los que tienen data-menuanchor)
+      document.querySelectorAll('.nav-links a[data-menuanchor]').forEach(link => {
         link.addEventListener('click', e => {
           e.preventDefault();
           const anchor = link.getAttribute('data-menuanchor');
