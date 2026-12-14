@@ -1,0 +1,1030 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Proyectos — Kúbika Estudio</title>
+  <meta name="description" content="Portafolio de proyectos de Kúbika Estudio. Identidades visuales y sitios web creados con intención estratégica.">
+  <meta property="og:title" content="Proyectos — Kúbika Estudio">
+  <meta property="og:description" content="Portafolio de proyectos de Kúbika Estudio. Identidades visuales y sitios web creados con intención estratégica.">
+  <meta property="og:type" content="website">
+  <link rel="canonical" href="https://reyesgarridojeniffer-ux.github.io/kubika-estudio.github.io/proyectos.html">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ============================================
+       BRAND TOKENS — KÚBIKA ESTUDIO
+       ============================================ */
+    :root {
+      --borgona:    #4a1215;
+      --rojo:       #cf3838;
+      --naranja:    #e28428;
+      --crema:      #fff3b0;
+      --teal:       #457c87;
+
+      --sand:       #F5F0E8;
+      --bg:         #0e0608;
+      --bg-alt:     var(--borgona);
+      --fg:         #f5ede8;
+      --fg-muted:   rgba(245,237,232,0.55);
+      --fg-dark:    #2a0d10;
+      --fg-dark-muted: rgba(42,13,16,0.6);
+      --border:     rgba(245,237,232,0.1);
+      --border-dark: rgba(74,18,21,0.15);
+
+      --font-head:  'Space Grotesk', sans-serif;
+      --font-mono:  'Space Mono', monospace;
+
+      --nav-h: 68px;
+      --ease: cubic-bezier(0.76, 0, 0.24, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { font-size: 16px; scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-head);
+      background: var(--bg);
+      color: var(--fg);
+      overflow-x: hidden;
+    }
+
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+
+    /* ============================================
+       NAV
+       ============================================ */
+    #nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 999;
+      height: var(--nav-h);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 48px;
+      transition: background 0.4s var(--ease), backdrop-filter 0.4s;
+      background: rgba(14,6,8,0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .nav-logo a {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 36px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(245,237,232,0.75);
+      transition: color 0.2s;
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--fg); }
+
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 22px;
+      background: var(--rojo);
+      color: var(--fg) !important;
+      border-radius: 100px;
+      font-size: 0.72rem !important;
+      letter-spacing: 0.06em;
+      font-weight: 600;
+      transition: background 0.2s, transform 0.15s !important;
+    }
+    .nav-cta:hover { background: #b82e2e; transform: translateY(-1px); }
+
+    /* ============================================
+       HERO
+       ============================================ */
+    .hero {
+      min-height: 52vh;
+      background: var(--borgona);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      padding: calc(var(--nav-h) + 48px) 48px 72px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 50% 0%, rgba(207,56,56,0.18) 0%, transparent 70%);
+    }
+
+    .hero-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--naranja);
+      margin-bottom: 20px;
+      position: relative;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.8rem, 6vw, 5rem);
+      font-weight: 700;
+      line-height: 1.0;
+      letter-spacing: -0.03em;
+      position: relative;
+      max-width: 760px;
+    }
+
+    .hero-sub {
+      margin-top: 20px;
+      font-size: 1.05rem;
+      color: var(--fg-muted);
+      max-width: 500px;
+      line-height: 1.6;
+      position: relative;
+    }
+
+    /* ============================================
+       TICKER NARANJA
+       ============================================ */
+    .ticker-wrap {
+      background: var(--naranja);
+      overflow: hidden;
+      white-space: nowrap;
+      padding: 14px 0;
+    }
+    .ticker-track {
+      display: inline-flex;
+      animation: ticker 22s linear infinite;
+    }
+    .ticker-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 20px;
+      padding: 0 32px;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--borgona);
+    }
+    .ticker-dot {
+      width: 5px; height: 5px;
+      background: var(--borgona);
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    @keyframes ticker {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* ============================================
+       FILTROS
+       ============================================ */
+    .filters-bar {
+      padding: 48px 48px 0;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .filter-label {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--fg-muted);
+      margin-right: 8px;
+    }
+
+    .filter-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 18px;
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      background: transparent;
+      color: var(--fg-muted);
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .filter-btn:hover { border-color: var(--fg); color: var(--fg); }
+    .filter-btn.active {
+      background: var(--fg);
+      border-color: var(--fg);
+      color: var(--bg);
+    }
+
+    /* ============================================
+       GRID DE PROYECTOS
+       ============================================ */
+    .projects-section {
+      padding: 48px 48px 100px;
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+      gap: 2px;
+    }
+
+    .project-card {
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      aspect-ratio: 4/3;
+      background: var(--borgona);
+      display: block;
+      text-decoration: none;
+      color: var(--fg);
+    }
+
+    /* Fondo de color de la marca */
+    .project-card .card-bg {
+      position: absolute;
+      inset: 0;
+      transition: transform 0.6s var(--ease);
+    }
+
+    .project-card:hover .card-bg {
+      transform: scale(1.04);
+    }
+
+    /* Overlay con info */
+    .project-card .card-info {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      padding: 32px;
+      background: linear-gradient(to top, rgba(14,6,8,0.92) 0%, rgba(14,6,8,0) 100%);
+      transform: translateY(0);
+      transition: transform 0.4s var(--ease);
+      z-index: 2;
+    }
+
+    .project-card .card-category {
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--naranja);
+      margin-bottom: 8px;
+    }
+
+    .project-card .card-name {
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+    }
+
+    .project-card .card-desc {
+      margin-top: 8px;
+      font-size: 0.82rem;
+      color: var(--fg-muted);
+      line-height: 1.5;
+      max-width: 340px;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 0.3s 0.05s, transform 0.3s 0.05s;
+    }
+
+    .project-card:hover .card-desc {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .card-arrow {
+      position: absolute;
+      top: 28px;
+      right: 28px;
+      width: 42px;
+      height: 42px;
+      border: 1px solid rgba(245,237,232,0.3);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 2;
+      opacity: 0;
+      transform: rotate(-45deg) scale(0.8);
+      transition: opacity 0.3s, transform 0.3s var(--ease);
+    }
+    .project-card:hover .card-arrow {
+      opacity: 1;
+      transform: rotate(0deg) scale(1);
+    }
+
+    /* Logos SVG decorativos como fondo de tarjeta */
+    .card-logo-bg {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      opacity: 0.12;
+      pointer-events: none;
+      z-index: 1;
+      transition: opacity 0.4s, transform 0.6s var(--ease);
+    }
+    .project-card:hover .card-logo-bg {
+      opacity: 0.08;
+      transform: translate(-50%, -50%) scale(1.1);
+    }
+
+    /* Nombre grande centrado */
+    .card-name-center {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 2;
+      pointer-events: none;
+      transition: opacity 0.3s;
+    }
+    .card-name-center span {
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      color: white;
+      text-align: center;
+      padding: 0 24px;
+      text-shadow: 0 2px 20px rgba(0,0,0,0.4);
+      transition: transform 0.4s var(--ease), opacity 0.3s;
+    }
+    .project-card:hover .card-name-center span {
+      transform: translateY(-8px);
+      opacity: 0.6;
+    }
+
+    /* ============================================
+       PROYECTO WEB — CARD ESPECIAL
+       ============================================ */
+    .project-card.web-card {
+      grid-column: 1 / -1;
+      aspect-ratio: auto;
+      min-height: 320px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      cursor: pointer;
+    }
+
+    .web-card-content {
+      padding: 64px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    .web-card-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: 16px;
+    }
+
+    .web-card-title {
+      font-size: clamp(2.2rem, 4vw, 3.4rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.0;
+      margin-bottom: 20px;
+    }
+
+    .web-card-desc {
+      font-size: 1rem;
+      color: var(--fg-muted);
+      line-height: 1.65;
+      max-width: 400px;
+      margin-bottom: 32px;
+    }
+
+    .web-card-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--teal);
+      border-bottom: 1px solid var(--teal);
+      padding-bottom: 4px;
+      width: fit-content;
+      transition: gap 0.2s, color 0.2s;
+    }
+    .web-card-link:hover { gap: 16px; }
+
+    .web-card-visual {
+      position: relative;
+      overflow: hidden;
+      background: #0a1f2e;
+    }
+
+    .web-card-visual img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.7;
+      transition: opacity 0.4s, transform 0.6s var(--ease);
+    }
+    .web-card:hover .web-card-visual img {
+      opacity: 0.85;
+      transform: scale(1.03);
+    }
+
+    /* Mockup browser frame */
+    .browser-frame {
+      position: absolute;
+      inset: 24px;
+      background: #1a2a3a;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+    }
+
+    .browser-bar {
+      height: 36px;
+      background: #243447;
+      display: flex;
+      align-items: center;
+      padding: 0 16px;
+      gap: 7px;
+      flex-shrink: 0;
+    }
+
+    .browser-dot {
+      width: 10px; height: 10px;
+      border-radius: 50%;
+    }
+
+    .browser-url {
+      flex: 1;
+      height: 20px;
+      background: rgba(255,255,255,0.08);
+      border-radius: 4px;
+      margin-left: 10px;
+      display: flex;
+      align-items: center;
+      padding: 0 10px;
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      color: rgba(255,255,255,0.4);
+    }
+
+    .browser-content {
+      background: #f0f0f0;
+      height: calc(100% - 36px);
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* ============================================
+       CTA FOOTER
+       ============================================ */
+    .cta-section {
+      background: var(--borgona);
+      padding: 100px 48px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-section::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 50% 100%, rgba(207,56,56,0.2) 0%, transparent 60%);
+    }
+
+    .cta-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--naranja);
+      margin-bottom: 20px;
+      position: relative;
+    }
+
+    .cta-title {
+      font-size: clamp(2.4rem, 5vw, 4.2rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.0;
+      margin-bottom: 24px;
+      max-width: 640px;
+      margin-left: auto;
+      margin-right: auto;
+      position: relative;
+    }
+
+    .cta-sub {
+      font-size: 1rem;
+      color: var(--fg-muted);
+      max-width: 440px;
+      margin: 0 auto 40px;
+      line-height: 1.6;
+      position: relative;
+    }
+
+    .cta-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 16px 36px;
+      background: var(--naranja);
+      color: var(--borgona);
+      border-radius: 100px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      letter-spacing: 0.04em;
+      transition: transform 0.2s, background 0.2s;
+      position: relative;
+    }
+    .cta-btn:hover { transform: translateY(-2px); background: #f09030; }
+
+    /* ============================================
+       FOOTER — igual al de blog.html
+       ============================================ */
+    #footer-section {
+      background: var(--borgona);
+      padding: 60px 48px;
+    }
+
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr 1fr 1fr;
+      gap: 48px;
+      align-items: start;
+    }
+
+    .footer-brand svg { height: 22px; width: auto; margin-bottom: 20px; }
+
+    .footer-tagline {
+      font-size: 0.88rem;
+      line-height: 1.6;
+      color: rgba(255,243,176,0.55);
+      max-width: 240px;
+    }
+
+    .footer-col-title {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(255,243,176,0.4);
+      margin-bottom: 16px;
+    }
+
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .footer-links a {
+      font-size: 0.88rem;
+      color: rgba(255,243,176,0.65);
+      transition: color 0.2s;
+    }
+    .footer-links a:hover { color: var(--crema); }
+
+    .footer-bottom {
+      grid-column: 1 / -1;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 24px;
+      border-top: 1px solid rgba(255,243,176,0.1);
+    }
+
+    .footer-copy {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.08em;
+      color: rgba(255,243,176,0.3);
+    }
+
+    .footer-social {
+      display: flex;
+      gap: 20px;
+    }
+
+    .footer-social a {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(255,243,176,0.4);
+      transition: color 0.2s;
+    }
+    .footer-social a:hover { color: var(--naranja); }
+
+    /* ============================================
+       SVG LOGO (inline)
+       ============================================ */
+    .logo-svg-wrap { display: flex; align-items: center; gap: 10px; }
+
+    /* ============================================
+       RESPONSIVE
+       ============================================ */
+    @media (max-width: 900px) {
+      #nav { padding: 0 24px; }
+      .nav-links { gap: 20px; }
+      .nav-links li:not(:last-child):not(:nth-last-child(2)) { display: none; }
+
+      .hero { padding: calc(var(--nav-h) + 32px) 24px 56px; }
+      .hero h1 { font-size: 2.4rem; }
+
+      .filters-bar { padding: 32px 24px 0; }
+      .projects-section { padding: 36px 24px 80px; }
+      .projects-grid { grid-template-columns: 1fr; gap: 2px; }
+
+      .project-card.web-card {
+        grid-template-columns: 1fr;
+      }
+      .web-card-content { padding: 40px 24px; }
+      .web-card-visual { min-height: 240px; }
+
+      .cta-section { padding: 72px 24px; }
+      .footer-inner { grid-template-columns: 1fr 1fr; }
+      #footer-section { padding: 48px 24px; }
+      .footer-bottom { flex-direction: column; gap: 12px; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ============ NAV ============ -->
+  <nav id="nav">
+    <div class="nav-logo">
+      <a href="index.html">
+        <!-- Logo horizontal Kúbika — inline SVG con fills directos -->
+        <svg width="140" height="26" viewBox="0 0 420 78" fill="none" xmlns="http://www.w3.org/2000/svg" style="overflow:visible;height:26px;width:auto;">
+          <!-- Icono Cubo (K geométrica) -->
+          <g>
+            <rect x="0" y="0" width="26" height="26" rx="3" fill="#cf3838"/>
+            <rect x="29" y="0" width="26" height="26" rx="3" fill="#e28428"/>
+            <rect x="0" y="29" width="26" height="26" rx="3" fill="#457c87"/>
+            <rect x="29" y="29" width="26" height="26" rx="3" fill="#fff3b0"/>
+          </g>
+          <!-- Texto KÚBIKA -->
+          <text x="70" y="40" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="38" fill="#f5ede8" letter-spacing="-1">KÚBIKA</text>
+          <!-- Texto ESTUDIO -->
+          <text x="72" y="62" font-family="Space Grotesk, sans-serif" font-weight="400" font-size="17" fill="rgba(245,237,232,0.55)" letter-spacing="6">ESTUDIO</text>
+        </svg>
+      </a>
+    </div>
+
+    <ul class="nav-links">
+      <li><a href="index.html#servicios">Lo que hacemos</a></li>
+      <li><a href="index.html#proceso">Cómo pensamos</a></li>
+      <li><a href="proyectos.html" class="active">Proyectos</a></li>
+      <li><a href="blog.html">Blog</a></li>
+      <li><a href="index.html#cta" class="nav-cta">Construyamos algo →</a></li>
+    </ul>
+  </nav>
+
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <p class="hero-eyebrow">Portafolio · 2023—2026</p>
+    <h1>Marcas con<br>intención</h1>
+    <p class="hero-sub">Cada proyecto nace de un brief real y termina como una identidad que el cliente puede usar desde el primer día.</p>
+  </section>
+
+  <!-- ============ TICKER ============ -->
+  <div class="ticker-wrap" aria-hidden="true">
+    <div class="ticker-track">
+      <!-- Primera copia -->
+      <span class="ticker-item">Lealsa <span class="ticker-dot"></span></span>
+      <span class="ticker-item">Funghi <span class="ticker-dot"></span></span>
+      <span class="ticker-item">Sweet Haven <span class="ticker-dot"></span></span>
+      <span class="ticker-item">Al Tiro <span class="ticker-dot"></span></span>
+      <span class="ticker-item">Dímelo Cubano <span class="ticker-dot"></span></span>
+      <span class="ticker-item">EnKasa <span class="ticker-dot"></span></span>
+      <span class="ticker-item">ALFIM <span class="ticker-dot"></span></span>
+      <span class="ticker-item">Branding <span class="ticker-dot"></span></span>
+      <span class="ticker-item">Identidad Visual <span class="ticker-dot"></span></span>
+      <span class="ticker-item">Diseño Web <span class="ticker-dot"></span></span>
+      <!-- Segunda copia (loop) -->
+      <span class="ticker-item">Lealsa <span class="ticker-dot"></span></span>
+      <span class="ticker-item">Funghi <span class="ticker-dot"></span></span>
+      <span class="ticker-item">Sweet Haven <span class="ticker-dot"></span></span>
+      <span class="ticker-item">Al Tiro <span class="ticker-dot"></span></span>
+      <span class="ticker-item">Dímelo Cubano <span class="ticker-dot"></span></span>
+      <span class="ticker-item">EnKasa <span class="ticker-dot"></span></span>
+      <span class="ticker-item">ALFIM <span class="ticker-dot"></span></span>
+      <span class="ticker-item">Branding <span class="ticker-dot"></span></span>
+      <span class="ticker-item">Identidad Visual <span class="ticker-dot"></span></span>
+      <span class="ticker-item">Diseño Web <span class="ticker-dot"></span></span>
+    </div>
+  </div>
+
+  <!-- ============ FILTROS ============ -->
+  <div class="filters-bar">
+    <span class="filter-label">Filtrar:</span>
+    <button class="filter-btn active" data-filter="all">Todos</button>
+    <button class="filter-btn" data-filter="logo">Identidad visual</button>
+    <button class="filter-btn" data-filter="web">Sitio web</button>
+  </div>
+
+  <!-- ============ GRID ============ -->
+  <section class="projects-section">
+    <div class="projects-grid">
+
+      <!-- LEALSA -->
+      <a class="project-card" href="proyectos/lealsa.html" data-category="logo">
+        <div class="card-bg" style="background: linear-gradient(135deg, #002C41 0%, #0a3d57 100%);"></div>
+        <div class="card-logo-bg">
+          <svg width="260" height="260" viewBox="0 0 260 260" fill="none">
+            <rect x="40" y="20" width="180" height="180" rx="16" stroke="white" stroke-width="8" fill="none"/>
+            <circle cx="130" cy="135" r="20" fill="white"/>
+            <path d="M70 60 Q130 40 190 60" stroke="white" stroke-width="8" fill="none" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="card-name-center"><span>Lealsa</span></div>
+        <div class="card-arrow">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 13L13 3M13 3H5M13 3V11" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="card-info">
+          <div class="card-category">Identidad visual · Home Remodeling</div>
+          <div class="card-name">Lealsa</div>
+          <div class="card-desc">Sistema visual para empresa de remodelación del hogar. Deep navy, brick red y steel blue. Logotipo con arco puerta + identidad de servicios.</div>
+        </div>
+      </a>
+
+      <!-- FUNGHI -->
+      <a class="project-card" href="proyectos/funghi.html" data-category="logo">
+        <div class="card-bg" style="background: linear-gradient(135deg, #2d4a1e 0%, #3d6228 100%);"></div>
+        <div class="card-logo-bg">
+          <svg width="220" height="220" viewBox="0 0 220 220" fill="none">
+            <ellipse cx="110" cy="80" rx="80" ry="55" stroke="#c8b87a" stroke-width="6" fill="none"/>
+            <rect x="80" y="90" width="60" height="80" rx="30" stroke="#c8b87a" stroke-width="6" fill="none"/>
+            <circle cx="110" cy="118" r="8" fill="#c8b87a"/>
+            <circle cx="145" cy="68" r="12" fill="#c8b87a" opacity="0.5"/>
+            <circle cx="75" cy="62" r="10" fill="#c8b87a" opacity="0.5"/>
+          </svg>
+        </div>
+        <div class="card-name-center"><span>Funghi</span></div>
+        <div class="card-arrow">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 13L13 3M13 3H5M13 3V11" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="card-info">
+          <div class="card-category">Identidad visual · Crochet</div>
+          <div class="card-name">Funghi</div>
+          <div class="card-desc">Mascota kawaii para servicio de crochet. Paleta forestal en verde y arena. Personaje hongo-crochet con gancho como accesorio.</div>
+        </div>
+      </a>
+
+      <!-- SWEET HAVEN -->
+      <a class="project-card" href="proyectos/sweet-haven.html" data-category="logo">
+        <div class="card-bg" style="background: linear-gradient(135deg, #360e2c 0%, #5a1a48 100%);"></div>
+        <div class="card-logo-bg">
+          <svg width="220" height="220" viewBox="0 0 220 220" fill="none">
+            <ellipse cx="110" cy="135" rx="75" ry="30" stroke="#e33f87" stroke-width="6" fill="none"/>
+            <path d="M55 135 Q55 70 110 55 Q165 70 165 135" stroke="#e33f87" stroke-width="6" fill="none" stroke-linecap="round"/>
+            <path d="M75 115 Q110 95 145 115" stroke="#e33f87" stroke-width="4" fill="none" stroke-linecap="round"/>
+            <path d="M68 125 Q110 108 152 125" stroke="#e33f87" stroke-width="4" fill="none" stroke-linecap="round"/>
+            <circle cx="110" cy="82" r="14" fill="#e33f87" opacity="0.7"/>
+          </svg>
+        </div>
+        <div class="card-name-center"><span>Sweet Haven</span></div>
+        <div class="card-arrow">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 13L13 3M13 3H5M13 3V11" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="card-info">
+          <div class="card-category">Identidad visual · Bakery</div>
+          <div class="card-name">Sweet Haven</div>
+          <div class="card-desc">Identidad vibrante para panadería con estética pop. Strawberry pink, chocolate y vanila. Logotipo concha con cereza + set de stickers.</div>
+        </div>
+      </a>
+
+      <!-- AL TIRO -->
+      <a class="project-card" href="proyectos/al-tiro.html" data-category="logo">
+        <div class="card-bg" style="background: linear-gradient(135deg, #0d3a5c 0%, #1a5a8a 100%);"></div>
+        <div class="card-logo-bg">
+          <svg width="220" height="220" viewBox="0 0 220 220" fill="none">
+            <path d="M110 50 C80 50, 50 75, 50 108 C50 148, 80 170, 110 170 C140 170, 170 148, 170 108 C170 75, 140 50, 110 50Z" stroke="white" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M75 90 C85 85, 95 82, 110 82" stroke="white" stroke-width="8" fill="none" stroke-linecap="round"/>
+            <ellipse cx="90" cy="110" rx="10" ry="12" stroke="white" stroke-width="4" fill="none"/>
+            <ellipse cx="115" cy="112" rx="8" ry="10" stroke="white" stroke-width="4" fill="none"/>
+            <circle cx="96" cy="118" r="3" fill="white"/>
+            <circle cx="120" cy="119" r="3" fill="white"/>
+            <path d="M110 165 L110 190" stroke="white" stroke-width="6" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="card-name-center"><span>Al Tiro</span></div>
+        <div class="card-arrow">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 13L13 3M13 3H5M13 3V11" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="card-info">
+          <div class="card-category">Identidad visual · Mascotas</div>
+          <div class="card-name">Al Tiro</div>
+          <div class="card-desc">Marca amigable para servicio de mascotas. Paleta azul en 5 tonos. Mascota perro beagle con estilo line-art + patrón de huellas.</div>
+        </div>
+      </a>
+
+      <!-- DÍMELO CUBANO -->
+      <a class="project-card" href="proyectos/dimelo-cubano.html" data-category="logo">
+        <div class="card-bg" style="background: linear-gradient(135deg, #1a2a8a 0%, #2a3dcc 100%);"></div>
+        <div class="card-logo-bg">
+          <svg width="220" height="220" viewBox="0 0 220 220" fill="none">
+            <path d="M110 25 L110 160 M90 70 L130 70" stroke="white" stroke-width="6" fill="none" stroke-linecap="round"/>
+            <path d="M95 25 C95 25, 85 55, 110 65 C135 55, 125 25, 125 25" fill="white" opacity="0.8"/>
+            <ellipse cx="110" cy="175" rx="30" ry="18" stroke="white" stroke-width="5" fill="none"/>
+            <path d="M80 173 C80 185, 140 185, 140 173" stroke="white" stroke-width="5" fill="none"/>
+          </svg>
+        </div>
+        <div class="card-name-center"><span>Dímelo Cubano</span></div>
+        <div class="card-arrow">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 13L13 3M13 3H5M13 3V11" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="card-info">
+          <div class="card-category">Identidad visual · Envíos</div>
+          <div class="card-name">Dímelo Cubano</div>
+          <div class="card-desc">Sistema de marca para servicio de envíos a Cuba. Azul, rojo y blanco. Tipografía script patriótica + palma tropical + set completo de stickers.</div>
+        </div>
+      </a>
+
+      <!-- EN KASA (logo) -->
+      <a class="project-card" href="proyectos/enkasa.html" data-category="logo">
+        <div class="card-bg" style="background: linear-gradient(135deg, #1a3a2a 0%, #2a5c40 100%);"></div>
+        <div class="card-logo-bg">
+          <svg width="220" height="220" viewBox="0 0 220 220" fill="none">
+            <path d="M40 120 L110 55 L180 120" stroke="white" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M65 100 L65 175 L155 175 L155 100" stroke="white" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+            <rect x="90" y="130" width="40" height="45" rx="4" stroke="white" stroke-width="5" fill="none"/>
+            <circle cx="120" cy="155" r="4" fill="white"/>
+          </svg>
+        </div>
+        <div class="card-name-center"><span>EnKasa</span></div>
+        <div class="card-arrow">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 13L13 3M13 3H5M13 3V11" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="card-info">
+          <div class="card-category">Identidad visual · Inmobiliaria</div>
+          <div class="card-name">EnKasa</div>
+          <div class="card-desc">Identidad visual para plataforma inmobiliaria. Marca moderna que transmite confianza y hogar. Concepto visual basado en arquitectura limpia.</div>
+        </div>
+      </a>
+
+      <!-- ALFIM — PROYECTO WEB (card especial full-width) -->
+      <a class="project-card web-card" href="proyectos/alfim.html" data-category="web">
+        <div class="web-card-content">
+          <p class="web-card-eyebrow">Sitio web · Asociación científica</p>
+          <h2 class="web-card-title">ALFIM<br><span style="color:var(--teal)">Web</span></h2>
+          <p class="web-card-desc">Sitio web para la Asociación Latinoamericana de Física Médica. Diseño institucional moderno que conecta a la comunidad científica de la región.</p>
+          <span class="web-card-link">
+            Ver caso de estudio
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+        </div>
+        <div class="web-card-visual">
+          <div class="browser-frame">
+            <div class="browser-bar">
+              <div class="browser-dot" style="background:#ff5f56"></div>
+              <div class="browser-dot" style="background:#ffbd2e"></div>
+              <div class="browser-dot" style="background:#27c93f"></div>
+              <div class="browser-url">alfim.info</div>
+            </div>
+            <div class="browser-content" style="background: linear-gradient(160deg, #0d2340 0%, #1a3a6e 100%); display:flex; align-items:center; justify-content:center; flex-direction:column; gap: 12px; padding: 20px;">
+              <div style="text-align:center;">
+                <div style="font-family:'Space Grotesk',sans-serif; font-size:1.4rem; font-weight:700; color:white; margin-bottom:4px; letter-spacing:-0.02em;">ALFIM</div>
+                <div style="font-size:0.65rem; color:rgba(255,255,255,0.6); letter-spacing:0.12em; text-transform:uppercase;">Física Médica · Latinoamérica</div>
+              </div>
+              <div style="display:flex; gap:6px;">
+                <div style="width:55px; height:38px; background:rgba(255,255,255,0.1); border-radius:5px; border:1px solid rgba(255,255,255,0.15);"></div>
+                <div style="width:55px; height:38px; background:rgba(255,255,255,0.15); border-radius:5px; border:1px solid rgba(255,255,255,0.2);"></div>
+                <div style="width:55px; height:38px; background:rgba(255,255,255,0.1); border-radius:5px; border:1px solid rgba(255,255,255,0.15);"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </a>
+
+    </div>
+  </section>
+
+  <!-- ============ CTA ============ -->
+  <section class="cta-section">
+    <p class="cta-eyebrow">¿Tienes un proyecto?</p>
+    <h2 class="cta-title">Tu marca merece una historia</h2>
+    <p class="cta-sub">Cuéntanos de qué va tu negocio. En 24 horas te respondemos con ideas concretas.</p>
+    <a href="index.html#cta" class="cta-btn">
+      Hablemos →
+    </a>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer id="footer-section">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <svg viewBox="0 0 1416.48 269.11" xmlns="http://www.w3.org/2000/svg">
+          <path fill="#4a1215" d="M727.54,170.69c15.45-9.26,25.81-26.17,25.81-45.46,0-29.2-23.75-52.96-52.95-52.96h-167.47v196.83h167.47c29.2,0,52.95-23.76,52.95-52.96,0-19.29-10.36-36.2-25.81-45.45ZM642.57,87.27h57.83c20.93,0,37.95,17.03,37.95,37.96s-17.02,37.96-37.95,37.96h-57.83v-75.92ZM627.57,254.1h-79.64V87.27h79.64v166.83ZM700.4,254.1h-57.83v-75.91h57.83c20.93,0,37.95,17.02,37.95,37.95s-17.02,37.96-37.95,37.96Z"/>
+          <rect fill="#457c87" x="547.93" y="87.27" width="79.64" height="166.83"/>
+          <path fill="#e28428" d="M738.35,216.14c0,20.93-17.02,37.96-37.95,37.96h-57.83v-75.91h57.83c20.93,0,37.95,17.02,37.95,37.95Z"/>
+          <path fill="#fff3b0" d="M738.35,125.23c0,20.93-17.02,37.96-37.95,37.96h-57.83v-75.92h57.83c20.93,0,37.95,17.03,37.95,37.96Z"/>
+          <path fill="#4a1215" d="M401.02,72.27v134.51h-21.53V72.27h-229.45l-40.4,70.31v-70.31H0v196.83h109.64v-70.31l40.4,70.32h122.25l-56.55-98.43,54.11-94.16v115.81c0,42.33,34.44,76.77,76.77,76.77h164.04V72.27h-109.64ZM94.64,254.1H15V87.27h79.64v166.83ZM246.37,254.11h-87.65l-43.62-75.93h87.65l43.62,75.93ZM202.75,163.18h-87.65l43.62-75.91h87.65l-43.62,75.91ZM401.02,254.1h-54.4c-34.06,0-61.77-27.71-61.77-61.77v-105.06h79.64v134.51h36.53v32.32ZM495.66,254.1h-79.64V87.27h79.64v166.83Z"/>
+          <rect fill="#fff3b0" x="15" y="87.27" width="79.64" height="166.83"/>
+          <polygon fill="#457c87" points="246.37 254.11 158.72 254.11 115.1 178.18 202.75 178.18 246.37 254.11"/>
+          <polygon fill="#cf3838" points="246.37 87.27 202.75 163.18 115.1 163.18 158.72 87.27 246.37 87.27"/>
+          <path fill="#e28428" d="M401.02,221.78v32.32h-54.4c-34.06,0-61.77-27.71-61.77-61.77v-105.06h79.64v134.51h36.53Z"/>
+          <rect fill="#fff3b0" x="416.02" y="87.27" width="79.64" height="166.83"/>
+        </svg>
+        <p class="footer-tagline">Estudio creativo cubano. Branding y diseño que no tiene que parecerse a Estocolmo.</p>
+      </div>
+
+      <div>
+        <div class="footer-col-title">Servicios</div>
+        <ul class="footer-links">
+          <li><a href="index.html#servicios">Branding &amp; Identidad</a></li>
+          <li><a href="index.html#servicios">Diseño Web</a></li>
+          <li><a href="index.html#servicios">Redes Sociales</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="footer-col-title">Estudio</div>
+        <ul class="footer-links">
+          <li><a href="index.html#proceso">Cómo pensamos</a></li>
+          <li><a href="proyectos.html">Proyectos</a></li>
+          <li><a href="blog.html">Blog</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="footer-col-title">Contacto</div>
+        <ul class="footer-links">
+          <li><a href="mailto:hola@kubika.studio">hola@kubika.studio</a></li>
+          <li><a href="https://instagram.com/kubika.estudio" target="_blank">@kubika.estudio</a></li>
+          <li><a href="#">La Habana, Cuba</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-bottom">
+        <span class="footer-copy">© 2026 Kúbika Estudio. Todos los derechos reservados.</span>
+        <div class="footer-social">
+          <a href="https://instagram.com/kubika.estudio" target="_blank">Instagram</a>
+          <a href="mailto:hola@kubika.studio">Email</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Filtros de categoría
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const cards = document.querySelectorAll('.project-card');
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        const filter = btn.dataset.filter;
+        cards.forEach(card => {
+          const category = card.dataset.category;
+          if (filter === 'all' || category === filter) {
+            card.style.display = '';
+          } else {
+            card.style.display = 'none';
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>
