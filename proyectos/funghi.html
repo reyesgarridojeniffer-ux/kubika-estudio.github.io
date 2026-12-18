@@ -1,0 +1,1220 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Funghi Crochet — Kúbika Estudio</title>
+  <meta name="description" content="Caso de estudio: Funghi Crochet Services. Identidad de marca, packaging y dirección visual desarrollados por Kúbika Estudio.">
+  <link rel="canonical" href="https://reyesgarridojeniffer-ux.github.io/kubika-estudio.github.io/proyectos/funghi.html">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ============================================================
+       TOKENS — Kúbika base + paleta Funghi
+       ============================================================ */
+    :root {
+      /* Kubika */
+      --borgona:   #4a1215;
+      --rojo:      #cf3838;
+      --naranja:   #e28428;
+      --crema:     #fff3b0;
+      --teal-k:    #457c87;
+      --bg:        #0e0608;
+      --fg:        #f5ede8;
+      --fg-muted:  rgba(245,237,232,0.55);
+      --border:    rgba(245,237,232,0.1);
+      --font-head: 'Space Grotesk', sans-serif;
+      --font-mono: 'Space Mono', monospace;
+      --nav-h:     68px;
+      --ease:      cubic-bezier(0.76,0,0.24,1);
+
+      /* Funghi brand */
+      --f-verde:   #3d5a28;
+      --f-verde-m: #5a7a3a;
+      --f-arena:   #c8b87a;
+      --f-tan:     #d4b896;
+      --f-teal:    #2a6a7a;
+      --f-cream:   #f5f0e4;
+      --f-dark:    #1a2a14;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { font-size: 16px; scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-head);
+      background: var(--bg);
+      color: var(--fg);
+      overflow-x: hidden;
+    }
+
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+
+    /* ============================================================
+       NAV
+       ============================================================ */
+    #nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 999;
+      height: var(--nav-h);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 48px;
+      background: rgba(14,6,8,0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--fg-muted);
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--fg); }
+
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 22px;
+      background: var(--rojo);
+      color: var(--fg) !important;
+      border-radius: 100px;
+      font-size: 0.7rem !important;
+      font-weight: 600;
+      transition: background 0.2s, transform 0.15s !important;
+    }
+    .nav-cta:hover { background: #b82e2e; transform: translateY(-1px); }
+
+    /* ============================================================
+       HERO — fondo verde oscuro Funghi
+       ============================================================ */
+    .hero {
+      min-height: 100vh;
+      background: var(--f-dark);
+      position: relative;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: end;
+      padding-top: var(--nav-h);
+    }
+
+    /* Textura de puntos suave */
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(circle, rgba(93,122,58,0.18) 1px, transparent 1px);
+      background-size: 28px 28px;
+      pointer-events: none;
+    }
+
+    .hero-content {
+      padding: 80px 64px 80px 64px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-breadcrumb {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--f-arena);
+      margin-bottom: 36px;
+    }
+    .hero-breadcrumb a { color: rgba(200,184,122,0.6); }
+    .hero-breadcrumb a:hover { color: var(--f-arena); }
+    .hero-breadcrumb span { color: rgba(200,184,122,0.4); }
+
+    .hero-tag {
+      display: inline-block;
+      padding: 6px 14px;
+      border: 1px solid rgba(93,122,58,0.5);
+      border-radius: 100px;
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--f-arena);
+      margin-bottom: 24px;
+    }
+
+    .hero h1 {
+      font-size: clamp(3rem, 5.5vw, 5.5rem);
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      line-height: 0.95;
+      color: var(--f-cream);
+      margin-bottom: 10px;
+    }
+
+    .hero-sub-brand {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(200,184,122,0.7);
+      margin-bottom: 36px;
+    }
+
+    .hero-desc {
+      font-size: 1rem;
+      line-height: 1.65;
+      color: rgba(245,240,228,0.65);
+      max-width: 420px;
+      margin-bottom: 48px;
+    }
+
+    .hero-meta {
+      display: flex;
+      gap: 32px;
+      flex-wrap: wrap;
+    }
+
+    .hero-meta-item {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .hero-meta-label {
+      font-family: var(--font-mono);
+      font-size: 0.58rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: rgba(200,184,122,0.5);
+    }
+
+    .hero-meta-val {
+      font-size: 0.88rem;
+      color: var(--f-cream);
+      font-weight: 500;
+    }
+
+    /* Imagen hero — foto principal */
+    .hero-image {
+      position: relative;
+      height: 100%;
+      min-height: 100vh;
+      overflow: hidden;
+    }
+
+    .hero-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    .hero-image::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to right, var(--f-dark) 0%, transparent 30%);
+    }
+
+    /* ============================================================
+       SCROLL INDICATOR
+       ============================================================ */
+    .scroll-hint {
+      position: absolute;
+      bottom: 36px;
+      left: 64px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(200,184,122,0.4);
+      z-index: 3;
+    }
+
+    .scroll-line {
+      width: 32px;
+      height: 1px;
+      background: rgba(200,184,122,0.3);
+    }
+
+    /* ============================================================
+       SECCIÓN GENÉRICA
+       ============================================================ */
+    .section {
+      padding: 100px 0;
+    }
+
+    .inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 64px;
+    }
+
+    .section-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--f-arena);
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .section-eyebrow::after {
+      content: '';
+      flex: 1;
+      max-width: 48px;
+      height: 1px;
+      background: rgba(200,184,122,0.3);
+    }
+
+    .section-title {
+      font-size: clamp(2rem, 4vw, 3.4rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.0;
+    }
+
+    /* ============================================================
+       BRIEF
+       ============================================================ */
+    .brief-section {
+      background: #f5f0e4;
+      color: var(--f-dark);
+    }
+
+    .brief-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: start;
+    }
+
+    .brief-left .section-eyebrow { color: var(--f-verde); }
+    .brief-left .section-eyebrow::after { background: rgba(61,90,40,0.3); }
+
+    .brief-left .section-title { color: var(--f-dark); }
+
+    .brief-left p {
+      margin-top: 24px;
+      font-size: 1.05rem;
+      line-height: 1.72;
+      color: rgba(26,42,20,0.75);
+      max-width: 500px;
+    }
+
+    .brief-right {
+      padding-top: 8px;
+    }
+
+    .brief-item {
+      display: grid;
+      grid-template-columns: 140px 1fr;
+      gap: 20px;
+      padding: 22px 0;
+      border-bottom: 1px solid rgba(61,90,40,0.12);
+    }
+    .brief-item:first-child { border-top: 1px solid rgba(61,90,40,0.12); }
+
+    .brief-item-label {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(26,42,20,0.45);
+      padding-top: 2px;
+    }
+
+    .brief-item-val {
+      font-size: 0.95rem;
+      color: var(--f-dark);
+      line-height: 1.55;
+    }
+
+    /* ============================================================
+       LOGO SYSTEM
+       ============================================================ */
+    .logo-section {
+      background: var(--f-dark);
+    }
+
+    .logo-section .section-title {
+      color: var(--f-cream);
+      margin-bottom: 64px;
+    }
+
+    /* Imagen del logo presentation sheet — full width */
+    .logo-presentation {
+      width: 100%;
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 48px;
+    }
+
+    .logo-presentation img {
+      width: 100%;
+      height: auto;
+    }
+
+    /* ============================================================
+       PALETA DE COLOR
+       ============================================================ */
+    .palette-section {
+      background: #f0ebe0;
+      color: var(--f-dark);
+      padding: 80px 0;
+    }
+
+    .palette-section .section-eyebrow { color: var(--f-verde); }
+    .palette-section .section-eyebrow::after { background: rgba(61,90,40,0.3); }
+    .palette-section .section-title { color: var(--f-dark); margin-bottom: 48px; }
+
+    .palette-swatches {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .swatch {
+      flex: 1;
+      min-width: 160px;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .swatch-color {
+      height: 120px;
+    }
+
+    .swatch-info {
+      padding: 14px 16px;
+      background: white;
+    }
+
+    .swatch-name {
+      font-weight: 600;
+      font-size: 0.88rem;
+      color: var(--f-dark);
+      margin-bottom: 3px;
+    }
+
+    .swatch-hex {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      color: rgba(26,42,20,0.5);
+      letter-spacing: 0.08em;
+    }
+
+    /* ============================================================
+       GALERÍA DE MOCKUPS — masonry-like
+       ============================================================ */
+    .gallery-section {
+      background: var(--bg);
+      padding: 100px 0;
+    }
+
+    .gallery-section .section-title { margin-bottom: 56px; }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 3px;
+    }
+
+    .gallery-item {
+      overflow: hidden;
+      background: #111;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s var(--ease), opacity 0.4s;
+      opacity: 0.92;
+    }
+    .gallery-item:hover img {
+      transform: scale(1.04);
+      opacity: 1;
+    }
+
+    /* Layout de la galería */
+    .g1 { grid-column: span 7; aspect-ratio: 16/10; }
+    .g2 { grid-column: span 5; aspect-ratio: 4/5; grid-row: span 2; }
+    .g3 { grid-column: span 4; aspect-ratio: 1/1; }
+    .g4 { grid-column: span 3; aspect-ratio: 1/1; }
+    .g5 { grid-column: span 5; aspect-ratio: 16/9; }
+    .g6 { grid-column: span 7; aspect-ratio: 16/9; }
+    .g7 { grid-column: span 5; aspect-ratio: 16/9; }
+
+    /* Caption de galería */
+    .gallery-item {
+      position: relative;
+    }
+
+    .gallery-caption {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      padding: 20px 20px 16px;
+      background: linear-gradient(to top, rgba(10,18,8,0.85) 0%, transparent 100%);
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(200,184,122,0.75);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .gallery-item:hover .gallery-caption { opacity: 1; }
+
+    /* ============================================================
+       DIRECCIÓN DE ARTE — sección explicativa
+       ============================================================ */
+    .arte-section {
+      background: var(--f-cream);
+      color: var(--f-dark);
+    }
+
+    .arte-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .arte-image {
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .arte-image img { width: 100%; height: 100%; object-fit: cover; }
+
+    .arte-content .section-eyebrow { color: var(--f-verde); }
+    .arte-content .section-eyebrow::after { background: rgba(61,90,40,0.3); }
+    .arte-content .section-title { color: var(--f-dark); margin-bottom: 24px; }
+
+    .arte-content p {
+      font-size: 1rem;
+      line-height: 1.7;
+      color: rgba(26,42,20,0.7);
+      margin-bottom: 32px;
+    }
+
+    .arte-tags {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .arte-tag {
+      display: inline-flex;
+      padding: 8px 16px;
+      background: rgba(61,90,40,0.1);
+      border: 1px solid rgba(61,90,40,0.2);
+      border-radius: 100px;
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--f-verde);
+    }
+
+    /* ============================================================
+       RESULTADO — Instagram mock
+       ============================================================ */
+    .resultado-section {
+      background: var(--f-dark);
+      padding: 100px 0;
+    }
+
+    .resultado-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .resultado-content .section-eyebrow { color: var(--f-arena); }
+    .resultado-content .section-title { color: var(--f-cream); margin-bottom: 24px; }
+
+    .resultado-content p {
+      font-size: 1rem;
+      line-height: 1.7;
+      color: rgba(245,240,228,0.65);
+      margin-bottom: 36px;
+    }
+
+    .resultado-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-bottom: 36px;
+    }
+
+    .resultado-stat {
+      padding: 20px;
+      border: 1px solid rgba(93,122,58,0.3);
+      border-radius: 10px;
+    }
+
+    .resultado-stat-num {
+      font-size: 1.8rem;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: var(--f-arena);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .resultado-stat-label {
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(200,184,122,0.5);
+    }
+
+    .resultado-image {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .phone-frame {
+      width: 300px;
+      border-radius: 36px;
+      overflow: hidden;
+      border: 6px solid #1a2a1a;
+      box-shadow: 0 40px 80px rgba(0,0,0,0.5);
+    }
+
+    .phone-frame img {
+      width: 100%;
+      display: block;
+    }
+
+    /* ============================================================
+       NAVEGACIÓN ENTRE PROYECTOS
+       ============================================================ */
+    .proj-nav {
+      background: #0a0405;
+      border-top: 1px solid var(--border);
+      padding: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 40px;
+    }
+
+    .proj-nav-link {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-width: 240px;
+    }
+
+    .proj-nav-dir {
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--fg-muted);
+    }
+
+    .proj-nav-name {
+      font-size: 1.3rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--fg);
+      transition: color 0.2s;
+    }
+    .proj-nav-link:hover .proj-nav-name { color: var(--naranja); }
+
+    .proj-nav-center {
+      text-align: center;
+    }
+
+    .btn-all-projects {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 28px;
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--fg-muted);
+      transition: all 0.2s;
+    }
+    .btn-all-projects:hover {
+      border-color: var(--fg);
+      color: var(--fg);
+    }
+
+    /* ============================================================
+       FOOTER — idéntico al de las demás páginas
+       ============================================================ */
+    #footer-section {
+      background: var(--borgona);
+      padding: 60px 48px;
+    }
+
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr 1fr 1fr;
+      gap: 48px;
+      align-items: start;
+    }
+
+    .footer-brand svg { height: 22px; width: auto; margin-bottom: 20px; }
+
+    .footer-tagline {
+      font-size: 0.88rem;
+      line-height: 1.6;
+      color: rgba(255,243,176,0.55);
+      max-width: 240px;
+    }
+
+    .footer-col-title {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(255,243,176,0.4);
+      margin-bottom: 16px;
+    }
+
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .footer-links a {
+      font-size: 0.88rem;
+      color: rgba(255,243,176,0.65);
+      transition: color 0.2s;
+    }
+    .footer-links a:hover { color: var(--crema); }
+
+    .footer-bottom {
+      grid-column: 1 / -1;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 24px;
+      border-top: 1px solid rgba(255,243,176,0.1);
+    }
+
+    .footer-copy {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.08em;
+      color: rgba(255,243,176,0.3);
+    }
+
+    .footer-social {
+      display: flex;
+      gap: 20px;
+    }
+
+    .footer-social a {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(255,243,176,0.4);
+      transition: color 0.2s;
+    }
+    .footer-social a:hover { color: var(--naranja); }
+
+    /* ============================================================
+       RESPONSIVE
+       ============================================================ */
+    @media (max-width: 1000px) {
+      #nav { padding: 0 24px; }
+      .nav-links li:not(:last-child):not(:nth-last-child(2)) { display: none; }
+
+      .hero { grid-template-columns: 1fr; min-height: auto; }
+      .hero-content { padding: 60px 24px 48px; }
+      .hero-image { min-height: 50vw; height: 60vw; }
+      .hero-image::after { background: linear-gradient(to top, var(--f-dark) 0%, transparent 60%); }
+
+      .inner { padding: 0 24px; }
+      .section { padding: 72px 0; }
+
+      .brief-grid,
+      .arte-grid,
+      .resultado-grid { grid-template-columns: 1fr; gap: 40px; }
+
+      .g1 { grid-column: span 12; }
+      .g2 { grid-column: span 12; grid-row: span 1; aspect-ratio: 16/9; }
+      .g3 { grid-column: span 6; }
+      .g4 { grid-column: span 6; }
+      .g5 { grid-column: span 12; }
+      .g6 { grid-column: span 12; }
+      .g7 { grid-column: span 12; }
+
+      .palette-swatches { gap: 10px; }
+      .swatch { min-width: 120px; }
+
+      .phone-frame { width: 220px; }
+
+      .proj-nav { padding: 40px 24px; flex-direction: column; align-items: flex-start; }
+
+      #footer-section { padding: 48px 24px; }
+      .footer-inner { grid-template-columns: 1fr 1fr; }
+      .footer-bottom { flex-direction: column; gap: 12px; text-align: center; }
+    }
+
+    @media (max-width: 600px) {
+      .hero h1 { font-size: 2.6rem; }
+      .g3, .g4 { grid-column: span 12; }
+      .resultado-stats { grid-template-columns: 1fr; }
+      .footer-inner { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav id="nav">
+    <div>
+      <a href="../index.html">
+        <svg width="130" height="24" viewBox="0 0 420 78" fill="none" xmlns="http://www.w3.org/2000/svg" style="overflow:visible;height:24px;width:auto;">
+          <rect x="0" y="0" width="26" height="26" rx="3" fill="#cf3838"/>
+          <rect x="29" y="0" width="26" height="26" rx="3" fill="#e28428"/>
+          <rect x="0" y="29" width="26" height="26" rx="3" fill="#457c87"/>
+          <rect x="29" y="29" width="26" height="26" rx="3" fill="#fff3b0"/>
+          <text x="70" y="40" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="38" fill="#f5ede8" letter-spacing="-1">KÚBIKA</text>
+          <text x="72" y="62" font-family="Space Grotesk, sans-serif" font-weight="400" font-size="17" fill="rgba(245,237,232,0.55)" letter-spacing="6">ESTUDIO</text>
+        </svg>
+      </a>
+    </div>
+    <ul class="nav-links">
+      <li><a href="../index.html#servicios">Lo que hacemos</a></li>
+      <li><a href="../proyectos.html">Proyectos</a></li>
+      <li><a href="../blog.html">Blog</a></li>
+      <li><a href="../index.html#cta" class="nav-cta">Construyamos algo →</a></li>
+    </ul>
+  </nav>
+
+  <!-- ======================================================
+       HERO
+       ====================================================== -->
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-breadcrumb">
+        <a href="../proyectos.html">Proyectos</a>
+        <span>/</span>
+        Funghi
+      </div>
+      <div class="hero-tag">Identidad visual · Packaging</div>
+      <h1>Funghi</h1>
+      <p class="hero-sub-brand">Crochet Services</p>
+      <p class="hero-desc">Un rincón del bosque tejido a mano. Sistema de identidad visual para marca artesanal de crochet con estética whimsical y cottagecore.</p>
+      <div class="hero-meta">
+        <div class="hero-meta-item">
+          <span class="hero-meta-label">Tipo</span>
+          <span class="hero-meta-val">Branding completo</span>
+        </div>
+        <div class="hero-meta-item">
+          <span class="hero-meta-label">Sector</span>
+          <span class="hero-meta-val">Artesanía textil</span>
+        </div>
+        <div class="hero-meta-item">
+          <span class="hero-meta-label">Entregables</span>
+          <span class="hero-meta-val">Logo, packaging, redes</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-image">
+      <img src="../public/images/proyectos/funghi/mockup-bolsa-completo.jpg"
+           alt="Funghi — bolsa crochet con packaging completo"
+           onerror="this.style.display='none'; this.parentElement.style.background='linear-gradient(135deg,#2d4a1e,#3d6228)'">
+    </div>
+
+    <div class="scroll-hint">
+      <span class="scroll-line"></span>
+      Scroll para ver el proyecto
+    </div>
+  </section>
+
+  <!-- ======================================================
+       BRIEF
+       ====================================================== -->
+  <section class="section brief-section">
+    <div class="inner">
+      <div class="brief-grid">
+        <div class="brief-left">
+          <p class="section-eyebrow">El reto</p>
+          <h2 class="section-title">Una marca tan artesanal como lo que vende</h2>
+          <p>Funghi necesitaba una identidad que capturara la magia de sus piezas: la calidez del hilo, la paciencia del tejido y la personalidad única de cada producto hecho a mano. La mascota tenía que ser tan entrañable que se convirtiera en el corazón de la marca.</p>
+        </div>
+
+        <div class="brief-right">
+          <div class="brief-item">
+            <span class="brief-item-label">Cliente</span>
+            <span class="brief-item-val">Funghi Crochet Services</span>
+          </div>
+          <div class="brief-item">
+            <span class="brief-item-label">Rubro</span>
+            <span class="brief-item-val">Artesanía textil · Tejido a crochet 100% a mano</span>
+          </div>
+          <div class="brief-item">
+            <span class="brief-item-label">Objetivo</span>
+            <span class="brief-item-val">Sistema de identidad integral — desde el logotipo hasta packaging y dirección de arte para redes sociales</span>
+          </div>
+          <div class="brief-item">
+            <span class="brief-item-label">Público</span>
+            <span class="brief-item-val">Amantes de la moda artesanal, estética cottagecore y accesorios únicos</span>
+          </div>
+          <div class="brief-item">
+            <span class="brief-item-label">Concepto</span>
+            <span class="brief-item-val">Un rincón del bosque tejido a mano</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================
+       LOGO SYSTEM
+       ====================================================== -->
+  <section class="section logo-section">
+    <div class="inner">
+      <p class="section-eyebrow">Sistema de marca</p>
+      <h2 class="section-title">La mascota que lo es todo</h2>
+
+      <div style="margin-top: 48px;">
+        <div class="logo-presentation">
+          <img src="../public/images/proyectos/funghi/logo-presentation.jpg"
+               alt="Sistema de logo Funghi — variaciones sobre fondo oscuro, verde, negro y crema"
+               onerror="this.style.display='none'; this.parentElement.style.background='#2d4a1e'; this.parentElement.style.aspectRatio='9/16'; this.parentElement.style.borderRadius='12px'">
+        </div>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 24px;">
+        <div style="padding: 28px; background: rgba(255,255,255,0.04); border-radius: 12px; border: 1px solid var(--border);">
+          <div style="font-family: var(--font-mono); font-size: 0.6rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--f-arena); margin-bottom: 12px;">Imagotipo</div>
+          <p style="font-size: 0.9rem; line-height: 1.6; color: var(--fg-muted);">Ilustración lineal de trazos redondeados: un hongo kawaii con ganchillo de crochet. Tipografía display gruesa para "Funghi", sans-serif limpia para el descriptor.</p>
+        </div>
+        <div style="padding: 28px; background: rgba(255,255,255,0.04); border-radius: 12px; border: 1px solid var(--border);">
+          <div style="font-family: var(--font-mono); font-size: 0.6rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--f-arena); margin-bottom: 12px;">Sistema responsivo</div>
+          <p style="font-size: 0.9rem; line-height: 1.6; color: var(--fg-muted);">Versiones vertical, horizontal, sello circular y variantes monocromáticas para etiquetas textiles bordadas, fajas de cartón, tarjetas y avatares digitales.</p>
+        </div>
+        <div style="padding: 28px; background: rgba(255,255,255,0.04); border-radius: 12px; border: 1px solid var(--border);">
+          <div style="font-family: var(--font-mono); font-size: 0.6rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--f-arena); margin-bottom: 12px;">Patrón de marca</div>
+          <p style="font-size: 0.9rem; line-height: 1.6; color: var(--fg-muted);">Patrón illustrado con hongos y flores para papel de seda, packaging y fondos digitales. Legible en pequeño, decorativo en grande.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================
+       PALETA DE COLOR
+       ====================================================== -->
+  <section class="palette-section">
+    <div class="inner">
+      <p class="section-eyebrow">Paleta cromática</p>
+      <h2 class="section-title">Colores del bosque</h2>
+
+      <div class="palette-swatches">
+        <div class="swatch">
+          <div class="swatch-color" style="background:#3d5a28;"></div>
+          <div class="swatch-info">
+            <div class="swatch-name">Verde Bosque</div>
+            <div class="swatch-hex">#3D5A28</div>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background:#5a7a3a;"></div>
+          <div class="swatch-info">
+            <div class="swatch-name">Musgo</div>
+            <div class="swatch-hex">#5A7A3A</div>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background:#2a6a7a;"></div>
+          <div class="swatch-info">
+            <div class="swatch-name">Teal Profundo</div>
+            <div class="swatch-hex">#2A6A7A</div>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background:#c8b87a;"></div>
+          <div class="swatch-info">
+            <div class="swatch-name">Arena Dorada</div>
+            <div class="swatch-hex">#C8B87A</div>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background:#d4b896; border: 1px solid #e8e0d0;"></div>
+          <div class="swatch-info">
+            <div class="swatch-name">Lino Crudo</div>
+            <div class="swatch-hex">#D4B896</div>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background:#f5f0e4; border: 1px solid #e8e0d0;"></div>
+          <div class="swatch-info">
+            <div class="swatch-name">Crema Natural</div>
+            <div class="swatch-hex">#F5F0E4</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================
+       GALERÍA DE MOCKUPS
+       ====================================================== -->
+  <section class="gallery-section">
+    <div class="inner">
+      <p class="section-eyebrow">Aplicaciones</p>
+      <h2 class="section-title">La identidad en cada detalle</h2>
+    </div>
+
+    <div style="padding: 0 3px; margin-top: 48px;">
+      <div class="gallery-grid">
+
+        <!-- Fila 1 -->
+        <div class="gallery-item g1">
+          <img src="../public/images/proyectos/funghi/mockup-caja-unboxing.jpg"
+               alt="Unboxing caja kraft Funghi con gorra tejida"
+               onerror="this.style.background='#2d4a1e'; this.style.aspectRatio='16/10'; this.querySelector('img') && (this.querySelector('img').style.display='none')">
+          <div class="gallery-caption">Experiencia unboxing — caja kraft + accesorios</div>
+        </div>
+
+        <div class="gallery-item g2">
+          <img src="../public/images/proyectos/funghi/mockup-etiquetas-tags.jpg"
+               alt="Etiquetas textiles y hang tags Funghi"
+               onerror="this.style.background='#3d6228'">
+          <div class="gallery-caption">Etiquetas textiles + hang tags</div>
+        </div>
+
+        <!-- Fila 2 -->
+        <div class="gallery-item g3">
+          <img src="../public/images/proyectos/funghi/mockup-coasters-packaging.jpg"
+               alt="Coasters con packaging kraft Funghi"
+               onerror="this.style.background='#1a3a14'">
+          <div class="gallery-caption">Coasters tejidos + packaging</div>
+        </div>
+
+        <div class="gallery-item g4">
+          <img src="../public/images/proyectos/funghi/mockup-bolsa-mercado.jpg"
+               alt="Bolsa de mercado crochet Funghi con tag"
+               onerror="this.style.background='#2a5a1a'">
+          <div class="gallery-caption">Bolsa de mercado + branding</div>
+        </div>
+
+        <!-- Fila 3 -->
+        <div class="gallery-item g5">
+          <img src="../public/images/proyectos/funghi/mockup-mushroom-stand.jpg"
+               alt="Stand de joyería hongo tejido a crochet"
+               onerror="this.style.background='#1e3a18'">
+          <div class="gallery-caption">Stand de joyería amigurumi</div>
+        </div>
+
+        <!-- Fila 4 -->
+        <div class="gallery-item g6">
+          <img src="../public/images/proyectos/funghi/mockup-labels-madera.jpg"
+               alt="Etiquetas y tags Funghi sobre madera"
+               onerror="this.style.background='#2a4a18'">
+          <div class="gallery-caption">Sistema de etiquetado — kraft y lino</div>
+        </div>
+
+        <div class="gallery-item g7">
+          <img src="../public/images/proyectos/funghi/mockup-tote-exterior.jpg"
+               alt="Tote bag Funghi al exterior con hilos"
+               onerror="this.style.background='#1a3010'">
+          <div class="gallery-caption">Tote bag + aplicación de marca</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================
+       DIRECCIÓN DE ARTE
+       ====================================================== -->
+  <section class="section arte-section">
+    <div class="inner">
+      <div class="arte-grid">
+        <div class="arte-image" style="aspect-ratio: 4/5;">
+          <img src="../public/images/proyectos/funghi/mockup-bolsa-completo.jpg"
+               alt="Bolsa tote con packaging completo Funghi"
+               style="height:100%; object-fit:cover;"
+               onerror="this.style.display='none'; this.parentElement.style.background='#c8b87a'">
+        </div>
+        <div class="arte-content">
+          <p class="section-eyebrow">Fotografía y redes</p>
+          <h2 class="section-title">Arte para un mundo cottagecore</h2>
+          <p>La dirección de arte para redes sociales busca la luz natural sobre superficies de lino, madera y tejidos. Cada imagen evoca calidez y el valor de lo hecho a mano, sin artificio.</p>
+          <p>Las historias destacadas de Instagram mantienen el tono cute y la consistencia visual del perfil con portadas ilustradas que complementan la mascota.</p>
+          <div class="arte-tags">
+            <span class="arte-tag">Luz natural</span>
+            <span class="arte-tag">Texturas orgánicas</span>
+            <span class="arte-tag">Paleta tierra</span>
+            <span class="arte-tag">Cottagecore</span>
+            <span class="arte-tag">Fotografía de producto</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================
+       RESULTADO / INSTAGRAM
+       ====================================================== -->
+  <section class="resultado-section">
+    <div class="inner">
+      <div class="resultado-grid">
+        <div class="resultado-content">
+          <p class="section-eyebrow">Resultado</p>
+          <h2 class="section-title">Una comunidad que creció con la marca</h2>
+          <p>El sistema de identidad de Funghi convirtió cada punto de contacto —desde el packaging hasta el perfil de Instagram— en una experiencia cohesiva que refleja el valor artesanal de cada pieza.</p>
+
+          <div class="resultado-stats">
+            <div class="resultado-stat">
+              <span class="resultado-stat-num">1.8K</span>
+              <span class="resultado-stat-label">Seguidores en Instagram</span>
+            </div>
+            <div class="resultado-stat">
+              <span class="resultado-stat-num">42</span>
+              <span class="resultado-stat-label">Posts publicados</span>
+            </div>
+            <div class="resultado-stat">
+              <span class="resultado-stat-num">6</span>
+              <span class="resultado-stat-label">Colecciones lanzadas</span>
+            </div>
+            <div class="resultado-stat">
+              <span class="resultado-stat-num">100%</span>
+              <span class="resultado-stat-label">Hecho a mano</span>
+            </div>
+          </div>
+
+          <p style="font-size: 0.88rem; color: rgba(245,240,228,0.45); font-style: italic; line-height: 1.6; border-left: 2px solid rgba(93,122,58,0.5); padding-left: 20px;">"La identidad que Kúbika creó para Funghi captura exactamente lo que somos: artesanas que tejen con amor, que cuidan cada detalle desde el hilo hasta la caja."</p>
+        </div>
+
+        <div class="resultado-image">
+          <div class="phone-frame">
+            <img src="../public/images/proyectos/funghi/instagram-mockup.jpg"
+                 alt="Perfil de Instagram funghi.crochet"
+                 onerror="this.style.display='none'; this.parentElement.style.background='#2d4a1e'; this.parentElement.style.aspectRatio='9/16'">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================
+       NAV ENTRE PROYECTOS
+       ====================================================== -->
+  <nav class="proj-nav">
+    <a href="dimelo-cubano.html" class="proj-nav-link">
+      <span class="proj-nav-dir">← Proyecto anterior</span>
+      <span class="proj-nav-name">Dímelo Cubano</span>
+    </a>
+
+    <div class="proj-nav-center">
+      <a href="../proyectos.html" class="btn-all-projects">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><rect x="1" y="1" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.2"/><rect x="8" y="1" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.2"/><rect x="1" y="8" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.2"/><rect x="8" y="8" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.2"/></svg>
+        Ver todos los proyectos
+      </a>
+    </div>
+
+    <a href="lealsa.html" class="proj-nav-link" style="text-align:right; align-items:flex-end;">
+      <span class="proj-nav-dir">Proyecto siguiente →</span>
+      <span class="proj-nav-name">Lealsa</span>
+    </a>
+  </nav>
+
+  <!-- ======================================================
+       FOOTER
+       ====================================================== -->
+  <footer id="footer-section">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <svg viewBox="0 0 1416.48 269.11" xmlns="http://www.w3.org/2000/svg">
+          <path fill="#4a1215" d="M727.54,170.69c15.45-9.26,25.81-26.17,25.81-45.46,0-29.2-23.75-52.96-52.95-52.96h-167.47v196.83h167.47c29.2,0,52.95-23.76,52.95-52.96,0-19.29-10.36-36.2-25.81-45.45ZM642.57,87.27h57.83c20.93,0,37.95,17.03,37.95,37.96s-17.02,37.96-37.95,37.96h-57.83v-75.92ZM627.57,254.1h-79.64V87.27h79.64v166.83ZM700.4,254.1h-57.83v-75.91h57.83c20.93,0,37.95,17.02,37.95,37.95s-17.02,37.96-37.95,37.96Z"/>
+          <rect fill="#457c87" x="547.93" y="87.27" width="79.64" height="166.83"/>
+          <path fill="#e28428" d="M738.35,216.14c0,20.93-17.02,37.96-37.95,37.96h-57.83v-75.91h57.83c20.93,0,37.95,17.02,37.95,37.95Z"/>
+          <path fill="#fff3b0" d="M738.35,125.23c0,20.93-17.02,37.96-37.95,37.96h-57.83v-75.92h57.83c20.93,0,37.95,17.03,37.95,37.96Z"/>
+          <path fill="#4a1215" d="M401.02,72.27v134.51h-21.53V72.27h-229.45l-40.4,70.31v-70.31H0v196.83h109.64v-70.31l40.4,70.32h122.25l-56.55-98.43,54.11-94.16v115.81c0,42.33,34.44,76.77,76.77,76.77h164.04V72.27h-109.64ZM94.64,254.1H15V87.27h79.64v166.83ZM246.37,254.11h-87.65l-43.62-75.93h87.65l43.62,75.93ZM202.75,163.18h-87.65l43.62-75.91h87.65l-43.62,75.91ZM401.02,254.1h-54.4c-34.06,0-61.77-27.71-61.77-61.77v-105.06h79.64v134.51h36.53v32.32ZM495.66,254.1h-79.64V87.27h79.64v166.83Z"/>
+          <rect fill="#fff3b0" x="15" y="87.27" width="79.64" height="166.83"/>
+          <polygon fill="#457c87" points="246.37 254.11 158.72 254.11 115.1 178.18 202.75 178.18 246.37 254.11"/>
+          <polygon fill="#cf3838" points="246.37 87.27 202.75 163.18 115.1 163.18 158.72 87.27 246.37 87.27"/>
+          <path fill="#e28428" d="M401.02,221.78v32.32h-54.4c-34.06,0-61.77-27.71-61.77-61.77v-105.06h79.64v134.51h36.53Z"/>
+          <rect fill="#fff3b0" x="416.02" y="87.27" width="79.64" height="166.83"/>
+        </svg>
+        <p class="footer-tagline">Estudio creativo cubano. Branding y diseño que no tiene que parecerse a Estocolmo.</p>
+      </div>
+
+      <div>
+        <div class="footer-col-title">Servicios</div>
+        <ul class="footer-links">
+          <li><a href="../index.html#servicios">Branding &amp; Identidad</a></li>
+          <li><a href="../index.html#servicios">Diseño Web</a></li>
+          <li><a href="../index.html#servicios">Redes Sociales</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="footer-col-title">Estudio</div>
+        <ul class="footer-links">
+          <li><a href="../index.html#proceso">Cómo pensamos</a></li>
+          <li><a href="../proyectos.html">Proyectos</a></li>
+          <li><a href="../blog.html">Blog</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="footer-col-title">Contacto</div>
+        <ul class="footer-links">
+          <li><a href="mailto:hola@kubika.studio">hola@kubika.studio</a></li>
+          <li><a href="https://instagram.com/kubika.estudio" target="_blank">@kubika.estudio</a></li>
+          <li><a href="#">La Habana, Cuba</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-bottom">
+        <span class="footer-copy">© 2026 Kúbika Estudio. Todos los derechos reservados.</span>
+        <div class="footer-social">
+          <a href="https://instagram.com/kubika.estudio" target="_blank">Instagram</a>
+          <a href="mailto:hola@kubika.studio">Email</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
