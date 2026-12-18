@@ -111,9 +111,8 @@
       background: var(--f-dark);
       position: relative;
       overflow: hidden;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      align-items: end;
+      display: flex;
+      align-items: center;
       padding-top: var(--nav-h);
     }
 
@@ -131,6 +130,7 @@
       padding: 80px 64px 80px 64px;
       position: relative;
       z-index: 2;
+      max-width: 55%;
     }
 
     .hero-breadcrumb {
@@ -213,12 +213,14 @@
       font-weight: 500;
     }
 
-    /* Imagen hero — foto principal */
+    /* Imagen hero — posición absoluta, detrás del contenido */
     .hero-image {
-      position: relative;
+      position: absolute;
+      top: 0; right: 0;
+      width: 55%;
       height: 100%;
-      min-height: 100vh;
       overflow: hidden;
+      z-index: 0;
     }
 
     .hero-image img {
@@ -232,7 +234,7 @@
       content: '';
       position: absolute;
       inset: 0;
-      background: linear-gradient(to right, var(--f-dark) 0%, transparent 30%);
+      background: linear-gradient(to right, var(--f-dark) 0%, rgba(26,42,20,0.3) 100%);
     }
 
     /* ============================================================
@@ -566,34 +568,32 @@
       margin-bottom: 36px;
     }
 
-    .resultado-stats {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 20px;
+    .resultado-entregables {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
       margin-bottom: 36px;
     }
 
     .resultado-stat {
-      padding: 20px;
-      border: 1px solid rgba(93,122,58,0.3);
-      border-radius: 10px;
+      display: flex;
+      align-items: baseline;
+      gap: 14px;
+      padding: 14px 0;
+      border-bottom: 1px solid rgba(93,122,58,0.2);
     }
+    .resultado-stat:first-child { border-top: 1px solid rgba(93,122,58,0.2); }
 
     .resultado-stat-num {
-      font-size: 1.8rem;
-      font-weight: 700;
-      letter-spacing: -0.03em;
+      font-size: 0.75rem;
       color: var(--f-arena);
-      display: block;
-      margin-bottom: 4px;
+      flex-shrink: 0;
     }
 
     .resultado-stat-label {
-      font-family: var(--font-mono);
-      font-size: 0.62rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: rgba(200,184,122,0.5);
+      font-size: 0.95rem;
+      color: rgba(245,240,228,0.75);
+      line-height: 1.4;
     }
 
     .resultado-image {
@@ -758,14 +758,15 @@
     /* ============================================================
        RESPONSIVE
        ============================================================ */
+    /* ---- TABLET ---- */
     @media (max-width: 1000px) {
       #nav { padding: 0 24px; }
       .nav-links li:not(:last-child):not(:nth-last-child(2)) { display: none; }
 
-      .hero { grid-template-columns: 1fr; min-height: auto; }
-      .hero-content { padding: 60px 24px 48px; }
-      .hero-image { min-height: 50vw; height: 60vw; }
-      .hero-image::after { background: linear-gradient(to top, var(--f-dark) 0%, transparent 60%); }
+      .hero { min-height: 100vh; align-items: flex-end; padding-bottom: 60px; }
+      .hero-content { padding: 48px 24px; max-width: 100%; }
+      .hero-image { position: absolute; inset: 0; width: 100%; height: 100%; }
+      .hero-image::after { background: linear-gradient(to top, var(--f-dark) 35%, rgba(26,42,20,0.4) 100%); }
 
       .inner { padding: 0 24px; }
       .section { padding: 72px 0; }
@@ -774,13 +775,23 @@
       .arte-grid,
       .resultado-grid { grid-template-columns: 1fr; gap: 40px; }
 
-      .g1 { grid-column: span 12; }
-      .g2 { grid-column: span 12; grid-row: span 1; aspect-ratio: 16/9; }
-      .g3 { grid-column: span 6; }
-      .g4 { grid-column: span 6; }
-      .g5 { grid-column: span 12; }
-      .g6 { grid-column: span 12; }
-      .g7 { grid-column: span 12; }
+      /* Galería tablet — 2 columnas */
+      .gallery-grid { grid-template-columns: 1fr 1fr; gap: 3px; }
+      .g1 { grid-column: span 2; aspect-ratio: 16/9; }
+      .g2 { grid-column: span 1; grid-row: span 1; aspect-ratio: 1/1; }
+      .g3 { grid-column: span 1; aspect-ratio: 1/1; }
+      .g4 { grid-column: span 1; aspect-ratio: 1/1; }
+      .g5 { grid-column: span 1; aspect-ratio: 1/1; }
+      .g6 { grid-column: span 2; aspect-ratio: 16/9; }
+      .g7 { grid-column: span 2; aspect-ratio: 16/9; }
+
+      /* Asegurar que las imágenes llenan el contenedor */
+      .gallery-item img { width: 100%; height: 100%; object-fit: cover; }
+
+      /* 3 tarjetas de logo — 1 columna en tablet */
+      [style*="grid-template-columns: repeat(3, 1fr)"] {
+        grid-template-columns: 1fr !important;
+      }
 
       .palette-swatches { gap: 10px; }
       .swatch { min-width: 120px; }
@@ -794,11 +805,26 @@
       .footer-bottom { flex-direction: column; gap: 12px; text-align: center; }
     }
 
+    /* ---- MOBILE ---- */
     @media (max-width: 600px) {
-      .hero h1 { font-size: 2.6rem; }
-      .g3, .g4 { grid-column: span 12; }
-      .resultado-stats { grid-template-columns: 1fr; }
+      .hero h1 { font-size: 2.4rem; }
+      .hero-content { max-width: 100%; }
+
+      /* Galería mobile — 1 columna */
+      .gallery-grid { grid-template-columns: 1fr; gap: 3px; }
+      .g1, .g2, .g3, .g4, .g5, .g6, .g7 {
+        grid-column: span 1;
+        grid-row: span 1;
+        aspect-ratio: 4/3;
+      }
+      .gallery-item img { width: 100%; height: 100%; object-fit: cover; }
+
+      .resultado-stats { grid-template-columns: 1fr 1fr; }
       .footer-inner { grid-template-columns: 1fr; }
+      .swatch { min-width: 100px; }
+
+      .proj-nav { gap: 24px; }
+      .proj-nav-name { font-size: 1.1rem; }
     }
   </style>
 </head>
@@ -857,7 +883,7 @@
     </div>
 
     <div class="hero-image">
-      <img src="../public/images/proyectos/funghi/mockup-bolsa-completo.webp"
+      <img src="/kubika-estudio.github.io/public/images/proyectos/funghi/mockup-bolsa-completo.webp"
            alt="Funghi — bolsa crochet con packaging completo"
            onerror="this.style.display='none'; this.parentElement.style.background='linear-gradient(135deg,#2d4a1e,#3d6228)'">
     </div>
@@ -916,7 +942,7 @@
 
       <div style="margin-top: 48px;">
         <div class="logo-presentation">
-          <img src="../public/images/proyectos/funghi/logo-presentation.webp"
+          <img src="/kubika-estudio.github.io/public/images/proyectos/funghi/logo-presentation.webp"
                alt="Sistema de logo Funghi — variaciones sobre fondo oscuro, verde, negro y crema"
                onerror="this.style.display='none'; this.parentElement.style.background='#2d4a1e'; this.parentElement.style.aspectRatio='9/16'; this.parentElement.style.borderRadius='12px'">
         </div>
@@ -1008,14 +1034,14 @@
 
         <!-- Fila 1 -->
         <div class="gallery-item g1">
-          <img src="../public/images/proyectos/funghi/mockup-caja-unboxing.webp"
+          <img src="/kubika-estudio.github.io/public/images/proyectos/funghi/mockup-caja-unboxing.webp"
                alt="Unboxing caja kraft Funghi con gorra tejida"
                onerror="this.style.background='#2d4a1e'; this.style.aspectRatio='16/10'; this.querySelector('img') && (this.querySelector('img').style.display='none')">
           <div class="gallery-caption">Experiencia unboxing — caja kraft + accesorios</div>
         </div>
 
         <div class="gallery-item g2">
-          <img src="../public/images/proyectos/funghi/mockup-etiquetas-tags.webp"
+          <img src="/kubika-estudio.github.io/public/images/proyectos/funghi/mockup-etiquetas-tags.webp"
                alt="Etiquetas textiles y hang tags Funghi"
                onerror="this.style.background='#3d6228'">
           <div class="gallery-caption">Etiquetas textiles + hang tags</div>
@@ -1023,14 +1049,14 @@
 
         <!-- Fila 2 -->
         <div class="gallery-item g3">
-          <img src="../public/images/proyectos/funghi/mockup-coasters-packaging.webp"
+          <img src="/kubika-estudio.github.io/public/images/proyectos/funghi/mockup-coasters-packaging.webp"
                alt="Coasters con packaging kraft Funghi"
                onerror="this.style.background='#1a3a14'">
           <div class="gallery-caption">Coasters tejidos + packaging</div>
         </div>
 
         <div class="gallery-item g4">
-          <img src="../public/images/proyectos/funghi/mockup-bolsa-mercado.webp"
+          <img src="/kubika-estudio.github.io/public/images/proyectos/funghi/mockup-bolsa-mercado.webp"
                alt="Bolsa de mercado crochet Funghi con tag"
                onerror="this.style.background='#2a5a1a'">
           <div class="gallery-caption">Bolsa de mercado + branding</div>
@@ -1038,7 +1064,7 @@
 
         <!-- Fila 3 -->
         <div class="gallery-item g5">
-          <img src="../public/images/proyectos/funghi/mockup-mushroom-stand.webp"
+          <img src="/kubika-estudio.github.io/public/images/proyectos/funghi/mockup-mushroom-stand.webp"
                alt="Stand de joyería hongo tejido a crochet"
                onerror="this.style.background='#1e3a18'">
           <div class="gallery-caption">Stand de joyería amigurumi</div>
@@ -1046,14 +1072,14 @@
 
         <!-- Fila 4 -->
         <div class="gallery-item g6">
-          <img src="../public/images/proyectos/funghi/mockup-labels-madera.webp"
+          <img src="/kubika-estudio.github.io/public/images/proyectos/funghi/mockup-labels-madera.webp"
                alt="Etiquetas y tags Funghi sobre madera"
                onerror="this.style.background='#2a4a18'">
           <div class="gallery-caption">Sistema de etiquetado — kraft y lino</div>
         </div>
 
         <div class="gallery-item g7">
-          <img src="../public/images/proyectos/funghi/mockup-tote-exterior.webp"
+          <img src="/kubika-estudio.github.io/public/images/proyectos/funghi/mockup-tote-exterior.webp"
                alt="Tote bag Funghi al exterior con hilos"
                onerror="this.style.background='#1a3010'">
           <div class="gallery-caption">Tote bag + aplicación de marca</div>
@@ -1070,7 +1096,7 @@
     <div class="inner">
       <div class="arte-grid">
         <div class="arte-image" style="aspect-ratio: 4/5;">
-          <img src="../public/images/proyectos/funghi/mockup-bolsa-completo.webp"
+          <img src="/kubika-estudio.github.io/public/images/proyectos/funghi/mockup-bolsa-completo.webp"
                alt="Bolsa tote con packaging completo Funghi"
                style="height:100%; object-fit:cover;"
                onerror="this.style.display='none'; this.parentElement.style.background='#c8b87a'">
@@ -1103,31 +1129,19 @@
           <h2 class="section-title">Una comunidad que creció con la marca</h2>
           <p>El sistema de identidad de Funghi convirtió cada punto de contacto —desde el packaging hasta el perfil de Instagram— en una experiencia cohesiva que refleja el valor artesanal de cada pieza.</p>
 
-          <div class="resultado-stats">
-            <div class="resultado-stat">
-              <span class="resultado-stat-num">1.8K</span>
-              <span class="resultado-stat-label">Seguidores en Instagram</span>
-            </div>
-            <div class="resultado-stat">
-              <span class="resultado-stat-num">42</span>
-              <span class="resultado-stat-label">Posts publicados</span>
-            </div>
-            <div class="resultado-stat">
-              <span class="resultado-stat-num">6</span>
-              <span class="resultado-stat-label">Colecciones lanzadas</span>
-            </div>
-            <div class="resultado-stat">
-              <span class="resultado-stat-num">100%</span>
-              <span class="resultado-stat-label">Hecho a mano</span>
-            </div>
+          <div class="resultado-entregables">
+            <div class="resultado-stat"><span class="resultado-stat-num">✦</span><span class="resultado-stat-label">Logotipo + sistema de variaciones</span></div>
+            <div class="resultado-stat"><span class="resultado-stat-num">✦</span><span class="resultado-stat-label">Paleta cromática + tipografía</span></div>
+            <div class="resultado-stat"><span class="resultado-stat-num">✦</span><span class="resultado-stat-label">Packaging — caja, faja, papel de seda, sticker</span></div>
+            <div class="resultado-stat"><span class="resultado-stat-num">✦</span><span class="resultado-stat-label">Etiquetas textiles + hang tags</span></div>
+            <div class="resultado-stat"><span class="resultado-stat-num">✦</span><span class="resultado-stat-label">Patrón de marca ilustrado</span></div>
+            <div class="resultado-stat"><span class="resultado-stat-num">✦</span><span class="resultado-stat-label">Dirección de arte para redes sociales</span></div>
           </div>
-
-          <p style="font-size: 0.88rem; color: rgba(245,240,228,0.45); font-style: italic; line-height: 1.6; border-left: 2px solid rgba(93,122,58,0.5); padding-left: 20px;">"La identidad que Kúbika creó para Funghi captura exactamente lo que somos: artesanas que tejen con amor, que cuidan cada detalle desde el hilo hasta la caja."</p>
         </div>
 
         <div class="resultado-image">
           <div class="phone-frame">
-            <img src="../public/images/proyectos/funghi/instagram-mockup.webp"
+            <img src="/kubika-estudio.github.io/public/images/proyectos/funghi/instagram-mockup.webp"
                  alt="Perfil de Instagram funghi.crochet"
                  onerror="this.style.display='none'; this.parentElement.style.background='#2d4a1e'; this.parentElement.style.aspectRatio='9/16'">
           </div>
